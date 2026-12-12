@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 
 from bestand.models import Fortbewegungsart
 
+from .luftlinie import haversine_m
 from .routenberechnung import (
     Koordinate,
     PunktNichtRoutbar,
@@ -28,6 +29,14 @@ PROFILE = {
 # Gesamtfrist für Verbindung UND Antwort zusammen. 0,9 s statt 1,0 s, damit die gesamte
 # Antwort (inkl. Django, DB-Abfrage und Luftlinie, ca. 40 ms) beim Ausfall unter 1 s bleibt.
 DEADLINE_S = 0.9
+
+# GraphHopper rastet Punkte auf die nächste Straße ein, notfalls kilometerweit (z. B. Punkte im See).
+# Liegt der eingerastete Start/Ziel weiter als diese Grenze vom angefragten Punkt, gilt er als nicht routbar.
+# Gemessen an echten Zielen in Konstanz: zu Fuß ≤ 33 m, mit Fahrzeug ≤ 107 m (Fußgängerzonen, Plätze).
+EINRAST_MAX_M = {
+    Fortbewegungsart.ZU_FUSS: 200,
+    Fortbewegungsart.MIT_FAHRZEUG: 300,
+}
 
 # Threads für die HTTP-Aufrufe; ein hängender Aufruf belegt seinen Thread höchstens bis zum Socket-Timeout
 _ausfuehrer = ThreadPoolExecutor(max_workers=16, thread_name_prefix="graphhopper")
@@ -83,7 +92,21 @@ class GraphHopperAdapter:
             raise PunktNichtRoutbar(inhalt.get("message", "HTTP 400"))
         if status != 200:
             raise RoutenrechnerNichtErreichbar(f"unerwarteter Status HTTP {status}")
-        return self._umsetzen(inhalt)
+        ergebnis = self._umsetzen(inhalt)
+        self._einrasten_pruefen(inhalt, start, ziel, art)
+        return ergebnis
+
+    @staticmethod
+    def _einrasten_pruefen(inhalt, start, ziel, art):
+        """Wirft PunktNichtRoutbar, wenn Start oder Ziel zu weit entfernt eingerastet wurde."""
+        eingerastet = inhalt["paths"][0].get("snapped_waypoints", {}).get("coordinates")
+        if not eingerastet or len(eingerastet) < 2:
+            return  # ältere/abweichende Antwort ohne Einrastpunkte: keine Prüfung möglich
+        grenze = EINRAST_MAX_M[art]
+        for name, punkt, (lon, lat) in (("Start", start, eingerastet[0]), ("Ziel", ziel, eingerastet[-1])):
+            abstand = haversine_m(punkt, Koordinate(lat=lat, lon=lon))
+            if abstand > grenze:
+                raise PunktNichtRoutbar(f"{name} {abstand:.0f} m neben der nächsten Straße (Grenze {grenze} m)")
 
     def _umsetzen(self, inhalt):
         """GraphHopper-Antwort → Wegergebnis (Meter, Minuten, Wegpunkte)."""

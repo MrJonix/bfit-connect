@@ -1,6 +1,8 @@
 """P2 Weg (SF-08). GraphHopper wird nie echt aufgerufen: urlopen wird ersetzt."""
+import copy
 import io
 import json
+import math
 import time
 import urllib.error
 from urllib.parse import parse_qs, urlparse
@@ -13,7 +15,7 @@ from weg import graphhopper
 from weg.graphhopper import GraphHopperAdapter
 from weg.logik import HINWEIS_NICHT_ERREICHBAR, HINWEIS_NICHT_ROUTBAR, weganfrage_beantworten
 from weg.luftlinie import LuftlinienErsatz, haversine_m
-from weg.routenberechnung import Koordinate
+from weg.routenberechnung import Koordinate, PunktNichtRoutbar
 
 BAHNHOF = Koordinate(47.6586, 9.1772)
 UNIVERSITAET = Koordinate(47.6894, 9.1866)
@@ -24,8 +26,18 @@ GH_ANTWORT = {
         "time": 2_904_000,  # ms → 48,4 min
         "points": {"type": "LineString",
                    "coordinates": [[9.1772, 47.6586], [9.1800, 47.6700], [9.1866, 47.6894]]},
+        "snapped_waypoints": {"type": "LineString",
+                              "coordinates": [[9.1772, 47.6586], [9.1866, 47.6894]]},
     }]
 }
+
+
+def antwort_mit_einrastpunkt(index, meter_nach_norden):
+    """GH-Antwort, bei der Start (0) oder Ziel (-1) um `meter_nach_norden` versetzt eingerastet ist."""
+    daten = copy.deepcopy(GH_ANTWORT)
+    punkt = daten["paths"][0]["snapped_waypoints"]["coordinates"][index]
+    punkt[1] += math.degrees(meter_nach_norden / 6_371_008.8)
+    return daten
 
 
 class Antwort(io.BytesIO):
@@ -140,6 +152,39 @@ def test_erfolg_ueber_ablauf(aufrufe, restaurant):
     assert weg.start == weg.wegpunkte[0]
     assert weg.ziel == restaurant
     assert weg.fortbewegungsart == "mit_fahrzeug"
+
+
+# --------------------------------------------------------------------------- Einrasten
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("index", [0, -1], ids=["start", "ziel"])
+def test_weit_eingerastet_liefert_luftlinie_nicht_routbar(aufrufe, restaurant, index):
+    aufrufe["verhalten"] = lambda url: Antwort(antwort_mit_einrastpunkt(index, 1500))  # z. B. Punkt im See
+    weg = weganfrage_beantworten(BAHNHOF, restaurant, routenberechnung=adapter())
+    assert weg.quelle == "luftlinie"
+    assert weg.hinweis == HINWEIS_NICHT_ROUTBAR
+
+
+@pytest.mark.parametrize("art, meter, routbar", [
+    (Fortbewegungsart.ZU_FUSS, 150, True),
+    (Fortbewegungsart.ZU_FUSS, 250, False),
+    (Fortbewegungsart.MIT_FAHRZEUG, 250, True),   # Fahrzeug darf weiter weg einrasten (Fußgängerzonen)
+    (Fortbewegungsart.MIT_FAHRZEUG, 350, False),
+])
+def test_einrastgrenze_je_fortbewegungsart(aufrufe, art, meter, routbar):
+    aufrufe["verhalten"] = lambda url: Antwort(antwort_mit_einrastpunkt(-1, meter))
+    if routbar:
+        assert adapter().weg_berechnen(BAHNHOF, UNIVERSITAET, art).quelle == "graphhopper"
+    else:
+        with pytest.raises(PunktNichtRoutbar):
+            adapter().weg_berechnen(BAHNHOF, UNIVERSITAET, art)
+
+
+def test_ohne_einrastpunkte_keine_pruefung(aufrufe):
+    daten = copy.deepcopy(GH_ANTWORT)
+    del daten["paths"][0]["snapped_waypoints"]
+    aufrufe["verhalten"] = lambda url: Antwort(daten)
+    assert adapter().weg_berechnen(BAHNHOF, UNIVERSITAET, Fortbewegungsart.ZU_FUSS).quelle == "graphhopper"
 
 
 # --------------------------------------------------------------------------- Luftlinie
