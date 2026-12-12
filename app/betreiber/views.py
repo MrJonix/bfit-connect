@@ -8,7 +8,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from bestand.models import Inhaberschaft, Pruefstatus, Restaurant, Restaurantbetreiber, Speisekarte
+from bestand.models import Allergen, Inhaberschaft, Pruefstatus, Restaurant, Restaurantbetreiber, Speisekarte
 
 from .forms import GerichtForm, RegistrierungForm, RestaurantForm, SpeisekarteForm
 from .zugriff import eigenes_gericht_oder_404, eigenes_restaurant_oder_404
@@ -95,7 +95,9 @@ def _speisekarte(restaurant):
 def speisekarte(request, restaurant_id):
     restaurant = eigenes_restaurant_oder_404(request.user, restaurant_id)
     karte = _speisekarte(restaurant)
-    gerichte = karte.gerichte.order_by("name", "pk") if karte else []
+    gerichte = list(karte.gerichte.order_by("name", "pk")) if karte else []
+    for g in gerichte:  # Anzeige mit deutschen Bezeichnungen statt Schlüsseln
+        g.allergene_text = ", ".join(Allergen(a).label for a in g.allergene)
     karten_form = SpeisekarteForm(instance=karte or Speisekarte(restaurant=restaurant))
     neu_form = GerichtForm()
     if request.method == "POST":
