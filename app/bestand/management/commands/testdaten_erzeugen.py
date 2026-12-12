@@ -48,7 +48,6 @@ BATCH = 5_000
 ANTEIL_VEGAN = 0.15
 ANTEIL_VEGETARISCH = 0.25
 ANTEIL_OHNE_ALLERGENANGABE = 0.10
-ANTEIL_VERALTET = 0.15
 
 # --------------------------------------------------------------------------- Namensbausteine
 
@@ -242,10 +241,6 @@ class Command(BaseCommand):
         else:
             form, pool = Ernaehrungsform.OMNIVOR, ALLERGENE_ALLE
         allergene = sorted(rng.sample(pool, rng.randint(0, 3)), key=ALLERGENE_ALLE.index)
-        if rng.random() < ANTEIL_VERALTET:
-            bestaetigt = heute - timedelta(days=rng.randint(181, 720))
-        else:
-            bestaetigt = heute - timedelta(days=rng.randint(0, 179))
         unten, oben = PREISSPANNE[preisniveau]
         preis = Decimal(rng.randint(unten * 10, oben * 10)) / 10 + Decimal("0.00")
         return {
@@ -254,5 +249,4 @@ class Command(BaseCommand):
             "ernaehrungsform": form.value,
             "allergene": allergene,
             "allergene_angegeben": rng.random() >= ANTEIL_OHNE_ALLERGENANGABE,
-            "zuletzt_bestaetigt_am": bestaetigt,
         }

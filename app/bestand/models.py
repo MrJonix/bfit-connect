@@ -3,7 +3,6 @@
 Bewusst NICHT angelegt (Version 2 bzw. nicht gespeichert): Reservierungsanfrage,
 Reservierungsplattform, Pflegeerinnerung, Suchanfrage, Filter, Treffer, Weg.
 """
-from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.gis.db import models
@@ -185,9 +184,6 @@ class Speisekarte(models.Model):
 
 
 class Gericht(models.Model):
-    # Allergenangaben gelten nur so lange als aktuell
-    PFLEGEINTERVALL = timedelta(days=180)
-
     speisekarte = models.ForeignKey(
         Speisekarte, on_delete=models.CASCADE, related_name="gerichte"
     )
@@ -202,7 +198,6 @@ class Gericht(models.Model):
         blank=True,
     )
     allergene_angegeben = models.BooleanField(default=False)
-    zuletzt_bestaetigt_am = models.DateField(default=timezone.localdate)
 
     class Meta:
         verbose_name = "Gericht"
@@ -213,17 +208,6 @@ class Gericht(models.Model):
 
     def __str__(self):
         return self.name
-
-    @property
-    def allergenangabe_aktuell(self):
-        """Allergene sind angegeben und nicht älter als PFLEGEINTERVALL."""
-        if not self.allergene_angegeben:
-            return False
-        return timezone.localdate() - self.zuletzt_bestaetigt_am <= self.PFLEGEINTERVALL
-
-    def bestaetigen(self):
-        """Betreiber bestätigt die Angaben: setzt zuletzt_bestaetigt_am auf heute."""
-        self.zuletzt_bestaetigt_am = timezone.localdate()
 
 
 class Datenbezug(models.Model):

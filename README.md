@@ -53,7 +53,7 @@ docker compose exec app python manage.py testdaten_erzeugen --restaurants 1700 -
 
 Mit `--loeschen` werden vorher alle Restaurants der Quelle „Testdaten“ entfernt.
 Erzeugt 1.700 Restaurants im Umkreis von 10 km um Konstanz und 85.000 Gerichte in ca. 4 s
-(15 % vegan, 25 % vegetarisch, 10 % ohne Allergenangabe, 15 % älter als 180 Tage).
+(15 % vegan, 25 % vegetarisch, 10 % ohne Allergenangabe).
 
 ## 6. Tests
 
