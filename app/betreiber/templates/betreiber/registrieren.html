@@ -1,0 +1,26 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Registrierung{% endblock %}
+{% block inhalt %}
+<h1>Als Restaurantbetreiber registrieren</h1>
+<p>Suchen Sie zuerst Ihr Restaurant. Nach der Registrierung rufen wir Ihr Restaurant zur Prüfung an.</p>
+
+<form method="get" action="">
+  <div class="feld"><label for="suche">Restaurant suchen (Name oder Ort)</label><br>
+    <input type="text" id="suche" name="suche" value="{{ suche }}" minlength="2">
+    <button type="submit">Suchen</button></div>
+</form>
+{% if suche and not treffer %}<p class="fehler">Kein Restaurant zu „{{ suche }}“ gefunden.</p>{% endif %}
+{% if treffer|length >= suche_max %}<p class="hinweis">Es werden höchstens {{ suche_max }} Treffer angezeigt – bitte genauer suchen.</p>{% endif %}
+
+<form method="post" action="?suche={{ suche|urlencode }}">
+  {% csrf_token %}
+  <input type="hidden" name="suche" value="{{ suche }}">
+  {{ form.non_field_errors }}
+  <div class="feld">{{ form.restaurant.label_tag }} {{ form.restaurant.errors }}
+    {% if treffer or form.restaurant.value %}{{ form.restaurant }}{% else %}<p class="hinweis">Bitte oben suchen.</p>{% endif %}</div>
+  {% for feld in form %}{% if feld.name != "restaurant" %}
+  <div class="feld">{{ feld.label_tag }}<br>{{ feld }} {{ feld.errors }}</div>
+  {% endif %}{% endfor %}
+  <button type="submit">Registrieren</button>
+</form>
+{% endblock %}

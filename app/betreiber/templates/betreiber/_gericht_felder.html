@@ -1,0 +1,8 @@
+{{ form.non_field_errors }}
+<div class="feld">{{ form.name.label_tag }}<br>{{ form.name }} {{ form.name.errors }}</div>
+<div class="feld">{{ form.beschreibung.label_tag }}<br>{{ form.beschreibung }} {{ form.beschreibung.errors }}</div>
+<div class="feld">{{ form.preis.label_tag }}<br>{{ form.preis }} {{ form.preis.errors }}</div>
+<div class="feld">{{ form.ernaehrungsform.label_tag }}<br>{{ form.ernaehrungsform }} {{ form.ernaehrungsform.errors }}</div>
+<div class="feld"><label>{{ form.allergene.label }}</label>
+  <ul class="auswahl">{% for o in form.allergene %}<li>{{ o.tag }} <label for="{{ o.id_for_label }}">{{ o.choice_label }}</label></li>{% endfor %}</ul>
+  {{ form.keine_allergene }} <label for="{{ form.keine_allergene.id_for_label }}">{{ form.keine_allergene.label }}</label> {{ form.allergene.errors }}</div>

@@ -1,0 +1,15 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}{{ restaurant.name }}{% endblock %}
+{% block inhalt %}
+<h1>{{ restaurant.name }}</h1>
+<p><a href="{% url 'betreiber:speisekarte' restaurant.pk %}">Zur Speisekarte</a>
+  {% if restaurant.betreiberangaben_stand %}<span class="hinweis"> · Betreiberangaben vom {{ restaurant.betreiberangaben_stand|date:"d.m.Y" }}</span>{% endif %}</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for feld in form %}
+  <div class="feld">{{ feld.label_tag }}<br>{% if feld.name == "kuechen" or feld.name == "angebot" %}<ul class="auswahl">{% for o in feld %}<li>{{ o.tag }} <label for="{{ o.id_for_label }}">{{ o.choice_label }}</label></li>{% endfor %}</ul>{% else %}{{ feld }}{% endif %} {{ feld.errors }}</div>
+  {% endfor %}
+  <button type="submit">Speichern</button>
+</form>
+{% endblock %}

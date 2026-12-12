@@ -1,0 +1,9 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Registrierung eingegangen{% endblock %}
+{% block inhalt %}
+<h1>Vielen Dank für Ihre Registrierung</h1>
+<p><strong>Wir rufen Ihr Restaurant zur Prüfung an.</strong></p>
+<p>Wir verwenden dafür eine Telefonnummer, die wir selbst recherchieren. Sobald die Inhaberschaft bestätigt ist,
+erhalten Sie eine E-Mail und können Ihre Angaben pflegen.</p>
+<p><a href="{% url 'betreiber:anmelden' %}">Zur Anmeldung</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}{{ gericht.name }}{% endblock %}
+{% block inhalt %}
+<h1>Gericht bearbeiten</h1>
+<p><a href="{% url 'betreiber:speisekarte' restaurant.pk %}">Zurück zur Speisekarte</a></p>
+<form method="post">
+  {% csrf_token %}
+  {% include "betreiber/_gericht_felder.html" %}
+  <button type="submit">Speichern</button>
+</form>
+{% endblock %}
