@@ -33,6 +33,8 @@ services:
     volumes:
       - ./app:/app
       - ./ergebnisse:/ergebnisse
+      # OSM-Auszug für den Übernahmelauf (P3), nur lesend
+      - ./data:/data:ro
     ports:
       - "8000:8000"
     networks: [bfit]
