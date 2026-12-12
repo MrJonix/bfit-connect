@@ -103,11 +103,7 @@ def test_kompletter_ablauf(client, admin_client, lokal, django_user_model):
     assert gericht.allergene_angegeben is True and gericht.zuletzt_bestaetigt_am == timezone.localdate()
     assert gericht.preis == Decimal("9.50")
 
-    # Gericht bearbeiten und „Angaben bestätigen“
-    Gericht.objects.filter(pk=gericht.pk).update(zuletzt_bestaetigt_am=timezone.localdate() - timedelta(days=200))
-    betreiber_client.post(reverse("betreiber:gericht_bestaetigen", args=[lokal.pk, gericht.pk]))
-    gericht.refresh_from_db()
-    assert gericht.zuletzt_bestaetigt_am == timezone.localdate()
+    # Gericht bearbeiten (keine Allergene)
     betreiber_client.post(reverse("betreiber:gericht", args=[lokal.pk, gericht.pk]),
                           gericht_daten(name="Margherita groß", allergene=[], keine_allergene="on"))
     gericht.refresh_from_db()
@@ -255,14 +251,11 @@ def test_fremdes_restaurant_immer_404(client, lokal):
     urls = [
         reverse("betreiber:restaurant", args=[f]),
         reverse("betreiber:speisekarte", args=[f]),
-        reverse("betreiber:alle_bestaetigen", args=[f]),
         reverse("betreiber:gericht", args=[f, g]),
         reverse("betreiber:gericht_loeschen", args=[f, g]),
-        reverse("betreiber:gericht_bestaetigen", args=[f, g]),
         # fremdes Gericht über das eigene Restaurant ansprechen
         reverse("betreiber:gericht", args=[lokal.pk, g]),
         reverse("betreiber:gericht_loeschen", args=[lokal.pk, g]),
-        reverse("betreiber:gericht_bestaetigen", args=[lokal.pk, g]),
         # nicht existierende IDs: gleiche Antwort wie fremde
         reverse("betreiber:restaurant", args=[999999]),
         reverse("betreiber:gericht", args=[lokal.pk, 999999]),
@@ -288,7 +281,6 @@ def test_nur_post_fuer_aenderungen(client, lokal):
     gericht = Gericht.objects.create(speisekarte=karte, name="Eigen", preis=Decimal("7"), ernaehrungsform="vegan")
     anmelden(client, "wirt@example.org")
     assert client.get(reverse("betreiber:gericht_loeschen", args=[lokal.pk, gericht.pk])).status_code == 405
-    assert client.get(reverse("betreiber:gericht_bestaetigen", args=[lokal.pk, gericht.pk])).status_code == 405
     assert Gericht.objects.filter(pk=gericht.pk).exists()
 
 

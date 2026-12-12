@@ -15,10 +15,7 @@ urlpatterns = [
     path("abmelden/", auth_views.LogoutView.as_view(), name="abmelden"),  # nur POST (Django 5)
     path("restaurant/<int:restaurant_id>/", views.restaurant_bearbeiten, name="restaurant"),
     path("restaurant/<int:restaurant_id>/speisekarte/", views.speisekarte, name="speisekarte"),
-    path("restaurant/<int:restaurant_id>/speisekarte/bestaetigen/", views.alle_bestaetigen, name="alle_bestaetigen"),
     path("restaurant/<int:restaurant_id>/gericht/<int:gericht_id>/", views.gericht_bearbeiten, name="gericht"),
     path("restaurant/<int:restaurant_id>/gericht/<int:gericht_id>/loeschen/", views.gericht_loeschen,
          name="gericht_loeschen"),
-    path("restaurant/<int:restaurant_id>/gericht/<int:gericht_id>/bestaetigen/", views.gericht_bestaetigen,
-         name="gericht_bestaetigen"),
 ]

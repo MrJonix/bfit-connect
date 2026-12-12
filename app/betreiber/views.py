@@ -127,9 +127,9 @@ def _gericht_speichern(form, karte):
     gericht = form.save(commit=False)
     gericht.speisekarte = karte
     gericht.allergene = sorted(form.cleaned_data.get("allergene") or [])
-    # Allergene durch den Betreiber gespeichert → angegeben und heute bestätigt
+    # Allergene durch den Betreiber gespeichert → angegeben, Stand der Angabe = heute
     gericht.allergene_angegeben = True
-    gericht.bestaetigen()
+    gericht.zuletzt_bestaetigt_am = timezone.localdate()
     gericht.save()
     return gericht
 
@@ -162,31 +162,4 @@ def gericht_loeschen(request, restaurant_id, gericht_id):
         name = gericht.name
         gericht.delete()
         messages.success(request, f"Gericht „{name}“ gelöscht.")
-    return redirect("betreiber:speisekarte", restaurant_id=restaurant.pk)
-
-
-@login_required
-@require_POST
-def gericht_bestaetigen(request, restaurant_id, gericht_id):
-    """„Angaben bestätigen“: Allergenangaben sind weiterhin richtig (setzt zuletzt_bestaetigt_am)."""
-    restaurant = eigenes_restaurant_oder_404(request.user, restaurant_id)
-    gericht = eigenes_gericht_oder_404(restaurant, gericht_id)
-    gericht.bestaetigen()
-    gericht.save(update_fields=["zuletzt_bestaetigt_am"])
-    messages.success(request, f"Angaben zu „{gericht.name}“ bestätigt.")
-    return redirect("betreiber:speisekarte", restaurant_id=restaurant.pk)
-
-
-@login_required
-@require_POST
-def alle_bestaetigen(request, restaurant_id):
-    restaurant = eigenes_restaurant_oder_404(request.user, restaurant_id)
-    karte = _speisekarte(restaurant)
-    anzahl = 0
-    if karte:
-        for gericht in karte.gerichte.filter(allergene_angegeben=True):
-            gericht.bestaetigen()
-            gericht.save(update_fields=["zuletzt_bestaetigt_am"])
-            anzahl += 1
-    messages.success(request, f"Angaben für {anzahl} Gerichte bestätigt.")
     return redirect("betreiber:speisekarte", restaurant_id=restaurant.pk)
