@@ -52,4 +52,4 @@ Ihr BFIT-Connect-Team
 ```
 
 Nicht im Browser durchgespielt, aber per Test abgedeckt: Ablehnen mit Mail, Gericht bearbeiten/löschen und
-„Angaben bestätigen“, POST-Angriffe auf fremde IDs, CSRF, Sperre des Admin-Logins, Ablauf der Sperrzeit.
+POST-Angriffe auf fremde IDs, CSRF, Sperre des Admin-Logins, Ablauf der Sperrzeit.

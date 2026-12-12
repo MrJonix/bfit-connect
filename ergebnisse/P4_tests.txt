@@ -1,5 +1,5 @@
 $ docker compose exec app pytest tests/test_betreiber.py -vv
-# Git 8fef756, 2026-12-13 00:14 CET; im Container ist /app das Arbeitsverzeichnis, daher tests/ statt app/tests/
+# Git (nach Entfernen von „Gericht bestätigen“), 2026-12-13 00:32 CET; im Container ist /app das Arbeitsverzeichnis, daher tests/ statt app/tests/
 ============================= test session starts ==============================
 platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.14
 django: version: 5.2.20, settings: bfit.settings (from ini)
@@ -29,4 +29,4 @@ tests/test_betreiber.py::test_preis_nicht_positiv_formularfehler[-3.50] PASSED [
 tests/test_betreiber.py::test_allergene_pflichtangabe PASSED             [ 95%]
 tests/test_betreiber.py::test_letztes_gericht_ohne_verweis_nicht_loeschbar PASSED [100%]
 
-============================== 20 passed in 6.23s ==============================
+============================== 20 passed in 5.98s ==============================
