@@ -100,6 +100,9 @@ AXES_LOCKOUT_PARAMETERS = ["username"]      # Sperre je Benutzername (unabhängi
 AXES_COOLOFF_TIME = timedelta(minutes=int(os.environ.get("AXES_SPERRE_MINUTEN", "30")))
 AXES_RESET_ON_SUCCESS = True                # erfolgreiche Anmeldung setzt den Zähler zurück
 AXES_LOCKOUT_TEMPLATE = "betreiber/gesperrt.html"
+# W006 warnt, dass ohne IP ein Angreifer viele Benutzernamen durchprobieren kann; die Vorgabe (P4) ist
+# ausdrücklich die Sperre je Benutzername, damit ein Konto auch bei wechselnder IP geschützt ist.
+SILENCED_SYSTEM_CHECKS = ["axes.W006"]
 
 # Benachrichtigungen (P4): im Prototyp nur auf der Konsole (docker compose logs app)
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
