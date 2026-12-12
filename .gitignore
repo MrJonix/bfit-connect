@@ -1,0 +1,21 @@
+# Lokale Konfiguration / Secrets
+.env
+
+# OSM-Daten und GraphHopper-Graph (groß, reproduzierbar)
+data/*.pbf
+graphhopper/cache/*
+!graphhopper/cache/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Messergebnisse werden bewusst committet; nur temporäre Dateien ignorieren
+ergebnisse/*.tmp
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

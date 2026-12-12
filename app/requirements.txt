@@ -1,0 +1,5 @@
+# exakt gepinnt (PyPI, Stand 12.12.2026)
+Django==5.2.20
+psycopg[binary]==3.3.10
+pytest==9.2.0
+pytest-django==4.14.0

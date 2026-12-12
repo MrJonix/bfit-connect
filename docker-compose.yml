@@ -1,0 +1,63 @@
+# BFIT-Connect – Grundgerüst für die Machbarkeits-Prototypen P1–P4
+name: bfit-connect
+
+services:
+  db:
+    # postgres:18.7-trixie + PostGIS 3.7.0 (arm64-fähig, siehe README „Abweichungen“)
+    build: ./db
+    image: bfit-db:18.7-postgis3.7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # PG 18 erwartet das Volume unter /var/lib/postgresql (Daten in Unterordner 18/docker)
+      - db-daten:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [bfit]
+
+  app:
+    build: ./app
+    image: bfit-app:dev
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./app:/app
+      - ./ergebnisse:/ergebnisse
+    ports:
+      - "8000:8000"
+    networks: [bfit]
+
+  graphhopper:
+    build: ./graphhopper
+    image: bfit-graphhopper:11.1
+    environment:
+      JAVA_OPTS: "-Xms512m -Xmx2g"
+    volumes:
+      - ./data:/data:ro
+      - ./graphhopper/cache:/graphhopper/cache
+    ports:
+      - "8989:8989"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8989/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # der erste Start importiert den OSM-Auszug (einige Minuten)
+      start_period: 15m
+    networks: [bfit]
+
+volumes:
+  db-daten:
+
+networks:
+  bfit:
