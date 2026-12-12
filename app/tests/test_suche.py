@@ -13,7 +13,7 @@ from bestand.models import Gericht, Oeffnungszeit, Restaurant, Speisekarte
 from suche.logik import Filter, Suchanfrage, Suchfehler, suchanfrage_beantworten
 
 ZENTRUM = (47.6603, 9.1758)  # lat, lon
-URL = "/api/suche/"
+URL = "/api/suche"
 
 
 def punkt_nach_norden(meter):

@@ -35,7 +35,7 @@ def worstcase_url(basis):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--basis", default="http://localhost:8000/api/suche/")
+    parser.add_argument("--basis", default="http://localhost:8000/api/suche")
     parser.add_argument("--anzahl", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--worstcase", action="store_true", help="nur die Worst-Case-URL ausgeben")

@@ -77,7 +77,7 @@ läuft also mit jedem Python ≥ 3.9 auf dem Host.
 | App | Prototyp | Endpunkte unter |
 |---|---|---|
 | `bestand` | gemeinsames Fachklassenmodell, Admin, Generator, `/api/health` | – |
-| `suche` | P1 Suche (SF-07) | `/api/suche/` |
+| `suche` | P1 Suche (SF-07) | `/api/suche` |
 | `weg` | P2 Weg (SF-08), GraphHopper über `settings.GRAPHHOPPER_URL` | `/api/weg/` |
 | `uebernahme` | P3 Übernahmelauf (SF-04), OSM-Auszug unter `/data` im graphhopper-Container bzw. `data/` | `/api/uebernahme/` |
 | `betreiber` | P4 Dialoge (SF-01–03, 05, 06) | `/api/betreiber/` |

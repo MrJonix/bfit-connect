@@ -1,4 +1,4 @@
-"""HTTP-Schnittstelle für P1: GET /api/suche/ → JSON (Logik in suche.logik)."""
+"""HTTP-Schnittstelle für P1: GET /api/suche → JSON (Logik in suche.logik)."""
 from datetime import datetime
 
 from django.http import JsonResponse
