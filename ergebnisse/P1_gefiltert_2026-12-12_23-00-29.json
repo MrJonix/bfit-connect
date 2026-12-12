@@ -1,0 +1,1248 @@
+{
+  "name": "P1_gefiltert",
+  "zeitstempel": "2026-12-12T23:00:29.162688+01:00",
+  "kommandozeile": "/Users/mrjonix/.pyenv/versions/3.11.9/bin/python3 scripts/messen.py --url 'http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' --url 'http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch' -n 200 --warmup 10 --name P1_gefiltert",
+  "parameter": {
+    "urls": [
+      "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch"
+    ],
+    "n": 200,
+    "warmup": 10,
+    "timeout_s": 10.0
+  },
+  "rechner": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.9",
+    "cpu_anzahl": 10
+  },
+  "zusammenfassung": {
+    "anzahl": 200,
+    "fehler": 0,
+    "median_ms": 57.51,
+    "p95_ms": 111.17,
+    "max_ms": 120.38
+  },
+  "messungen": [
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.066,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.71,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.477,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 51.855,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.178,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 106.349,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.149,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.78,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.908,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 51.828,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.222,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.78,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 51.573,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.648,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.456,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 106.952,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.601,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.628,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.765,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.431,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.163,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.389,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.044,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.304,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 108.302,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.944,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.753,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.796,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.751,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.684,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.826,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.568,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 51.656,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.322,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 106.909,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.196,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.808,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.298,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.239,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.73,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.794,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.444,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.618,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 104.68,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.411,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.512,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.215,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 52.62,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 53.285,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 54.451,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.289,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.841,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.116,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 113.897,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.191,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.802,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.815,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.04,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.557,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.315,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.599,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.672,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 107.753,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.478,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.822,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 60.168,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.617,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.19,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.532,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.361,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.335,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.934,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 111.411,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 60.234,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.614,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.13,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.721,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.512,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.319,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.861,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.433,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 111.172,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.818,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.445,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 63.807,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.162,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.58,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.569,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.534,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.103,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.493,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 115.709,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.947,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.664,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.521,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.615,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.073,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.268,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.356,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.401,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 105.332,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.461,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.992,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.713,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.393,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.361,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.307,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.851,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.638,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 109.66,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.503,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.799,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.575,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.518,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.069,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.65,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.727,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 62.117,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.162,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 114.779,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 62.157,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.375,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.75,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.38,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 63.548,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.012,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 60.046,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.341,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 113.905,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.824,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.802,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.909,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.479,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.916,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.984,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.651,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.909,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.443,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 114.517,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.19,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.321,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.98,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.911,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.935,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.515,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.826,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.714,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 108.959,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.036,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.005,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.65,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.353,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.064,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.77,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.286,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.413,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 117.317,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.697,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.221,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.685,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.784,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.519,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.112,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.891,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.279,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.226,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 118.454,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.058,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.473,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.792,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 55.644,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.843,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.8,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.864,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.432,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 112.499,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.076,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.313,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.824,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.487,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.681971&lon=9.141501&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.989,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.663751&lon=9.153393&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.368,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.686824&lon=9.180602&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.106,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.694609&lon=9.145216&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.26,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.671096&lon=9.141788&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.401,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.660932&lon=9.170321&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 120.382,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.651327&lon=9.15193&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 61.3,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.682494&lon=9.172696&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 58.512,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.661022&lon=9.175356&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.291,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690472&lon=9.14039&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.097,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690291&lon=9.181888&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.186,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.667013&lon=9.149329&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 62.615,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.697861&lon=9.160196&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 63.92,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.654637&lon=9.145803&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.08,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.692375&lon=9.176224&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 110.252,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.690356&lon=9.183784&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 56.448,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.676811&lon=9.198387&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 59.42,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.668927&lon=9.173122&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 60.741,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.69147&lon=9.177111&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.363,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/suche/?lat=47.693085&lon=9.174641&umkreis=5000&ernaehrungsform=vegan&ohne_allergene=milch",
+      "ms": 57.883,
+      "status": 200,
+      "fehler": null
+    }
+  ]
+}

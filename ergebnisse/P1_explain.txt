@@ -1,0 +1,62 @@
+Anfrage: lat=47.6603 lon=9.1758 umkreis=5000 filter=Filter(preisniveaus=frozenset(), ernaehrungsform=None, ausgeschlossene_allergene=frozenset(), bevorzugte_kuechen=frozenset(), abgelehnte_kuechen=frozenset(), nur_geoeffnete=False)
+Treffer (Restaurants): 438
+PostgreSQL: 180007
+
+=== Hauptabfrage (Restaurants) – SQL ===
+SELECT "bestand_restaurant"."id", "bestand_restaurant"."name", "bestand_restaurant"."lage", "bestand_restaurant"."strasse", "bestand_restaurant"."hausnummer", "bestand_restaurant"."postleitzahl", "bestand_restaurant"."ort", "bestand_restaurant"."land", "bestand_restaurant"."kuechen", "bestand_restaurant"."preisniveau", "bestand_restaurant"."angebot", "bestand_restaurant"."betreiberangaben_stand", "bestand_restaurant"."moegliche_dublette_von_id", ST_Distance("bestand_restaurant"."lage", ST_GeogFromWKB( E'\\001\\001\\000\\000 \\346\\020\\000\\000\\013F%u\\002Z"@?\\306\\334\\265\\204\\324G@'::bytea)) AS "entfernung", COALESCE((SELECT COUNT(U0."id") AS "anzahl" FROM "bestand_gericht" U0 INNER JOIN "bestand_speisekarte" U1 ON (U0."speisekarte_id" = U1."id") WHERE (U0."ernaehrungsform" = vegan AND U1."restaurant_id" = ("bestand_restaurant"."id")) GROUP BY U1."restaurant_id"), 0) AS "anzahl_vegane_gerichte" FROM "bestand_restaurant" WHERE ST_DWithin("bestand_restaurant"."lage", ST_GeomFromEWKB( E'\\001\\001\\000\\000 \\346\\020\\000\\000\\013F%u\\002Z"@?\\306\\334\\265\\204\\324G@'::bytea), 5000.0) ORDER BY 14 ASC, "bestand_restaurant"."id" ASC
+
+=== Hauptabfrage – EXPLAIN (ANALYZE, BUFFERS) ===
+Sort  (cost=9466.53..9466.53 rows=1 width=241) (actual time=3.265..3.295 rows=438.00 loops=1)
+  Sort Key: (st_distance(bestand_restaurant.lage, '0101000020E61000000B462575025A22403FC6DCB584D44740'::geography, true)), bestand_restaurant.id
+  Sort Method: quicksort  Memory: 134kB
+  Buffers: shared hit=3121
+  ->  Bitmap Heap Scan on bestand_restaurant  (cost=57.83..9466.52 rows=1 width=241) (actual time=0.062..3.168 rows=438.00 loops=1)
+        Filter: st_dwithin(lage, '0101000020E61000000B462575025A22403FC6DCB584D44740'::geography, '5000'::double precision, true)
+        Rows Removed by Filter: 303
+        Heap Blocks: exact=54
+        Buffers: shared hit=3121
+        ->  Bitmap Index Scan on bestand_restaurant_lage_b2622b2d_id  (cost=0.00..57.83 rows=741 width=0) (actual time=0.038..0.038 rows=741.00 loops=1)
+              Index Cond: (lage && _st_expand('0101000020E61000000B462575025A22403FC6DCB584D44740'::geography, '5000'::double precision))
+              Index Searches: 1
+              Buffers: shared hit=23
+        SubPlan 1
+          ->  GroupAggregate  (cost=0.57..19.28 rows=1 width=16) (actual time=0.006..0.006 rows=1.00 loops=438)
+                Buffers: shared hit=3044
+                ->  Nested Loop  (cost=0.57..19.25 rows=7 width=16) (actual time=0.002..0.005 rows=7.58 loops=438)
+                      Buffers: shared hit=3044
+                      ->  Index Scan using bestand_speisekarte_restaurant_id_15ab5f07 on bestand_speisekarte u1  (cost=0.28..8.29 rows=1 width=16) (actual time=0.000..0.001 rows=1.00 loops=438)
+                            Index Cond: (restaurant_id = bestand_restaurant.id)
+                            Index Searches: 438
+                            Buffers: shared hit=1314
+                      ->  Index Scan using bestand_gericht_speisekarte_id_9aaba3f8 on bestand_gericht u0  (cost=0.29..10.89 rows=7 width=16) (actual time=0.002..0.004 rows=7.58 loops=438)
+                            Index Cond: (speisekarte_id = u1.id)
+                            Filter: ((ernaehrungsform)::text = 'vegan'::text)
+                            Rows Removed by Filter: 42
+                            Index Searches: 438
+                            Buffers: shared hit=1730
+Planning:
+  Buffers: shared hit=151
+Planning Time: 0.347 ms
+Execution Time: 3.321 ms
+
+=== Gericht-Abfrage (Prefetch, vereinfacht über restaurant_id) – EXPLAIN (ANALYZE, BUFFERS) ===
+Sort  (cost=5523.76..5578.51 rows=21900 width=101) (actual time=10.109..10.566 rows=21900.00 loops=1)
+  Sort Key: bestand_gericht.id
+  Sort Method: quicksort  Memory: 3301kB
+  Buffers: shared hit=2852
+  ->  Hash Join  (cost=41.24..3944.92 rows=21900 width=101) (actual time=0.415..7.483 rows=21900.00 loops=1)
+        Hash Cond: (bestand_gericht.speisekarte_id = bestand_speisekarte.id)
+        Buffers: shared hit=2852
+        ->  Seq Scan on bestand_gericht  (cost=0.00..3680.00 rows=85000 width=101) (actual time=0.254..2.813 rows=85000.00 loops=1)
+              Buffers: shared hit=2830
+        ->  Hash  (cost=35.76..35.76 rows=438 width=8) (actual time=0.105..0.105 rows=438.00 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 26kB
+              Buffers: shared hit=22
+              ->  Index Scan using bestand_speisekarte_restaurant_id_15ab5f07 on bestand_speisekarte  (cost=0.28..35.76 rows=438 width=8) (actual time=0.032..0.085 rows=438.00 loops=1)
+                    Index Cond: (restaurant_id = ANY ('{3232,2750,3182,2820,2947,2883,2520,3079,1711,2771,1808,1799,1946,3060,2817,2016,3317,1801,3372,2200,2640,1847,1998,3083,1752,1774,2114,3183,2366,2843,2151,2891,2150,2832,3139,2036,2270,3268,2038,2179,3314,1826,2077,2841,1910,2645,2925,1822,2692,3198,1849,1949,3178,1929,1832,2463,1719,2799,2111,2782,2583,2532,1850,3167,2999,2083,1986,3151,2441,2524,2377,1734,2949,2482,3210,2632,2814,3152,2587,2525,3112,2092,1840,2413,2793,2965,1865,2673,2259,2618,3119,3027,2740,1795,1725,1993,3127,3393,2701,2319,2776,2642,2302,3162,3350,1827,2217,3068,2862,2790,2232,3318,2208,2166,2530,2777,3289,3105,2833,1837,3016,3255,2471,2929,3261,2276,2464,3293,1804,2469,1884,3050,2358,2912,3281,3004,2554,2218,3242,2393,2329,2452,3118,2352,2606,3297,2945,1875,2593,1818,2398,1908,2811,2311,1768,2146,2153,2157,3121,3288,1814,3272,2806,2837,3092,2953,2741,1934,1779,2113,2753,2705,2411,2700,2450,2275,1943,2215,2069,3009,3389,2926,3078,1860,1748,2129,2686,3339,2387,3337,3114,2407,2106,3285,3265,2211,2034,2783,2272,2267,2434,2206,2628,1778,2409,3213,2710,2031,3257,3074,2308,3021,2397,2457,2702,3383,3180,2858,3290,1798,3267,3148,2682,2310,1793,3349,3347,2927,2054,1812,2165,2693,1863,1947,3126,2137,3237,2115,3231,2581,2193,3351,2180,2465,1912,2221,1714,3363,2320,1802,2333,2732,2668,2538,2901,2575,2594,2074,2468,2923,2699,2443,2951,1819,1855,2291,1729,2175,3325,3244,2247,1757,1859,2197,2172,2561,2609,2751,1858,1930,2775,3089,2508,2103,1878,3048,3143,2274,1787,2570,1788,3042,2436,3039,1806,2696,3207,3357,1885,2637,2584,2049,3214,2401,2374,2935,2719,1844,2199,2976,1982,2566,2020,3298,3303,3313,2915,3175,2707,2226,2503,2528,2821,2201,1959,3041,2906,2731,2714,2527,2286,2624,2254,2356,3381,1841,2599,2085,2921,3319,2042,2256,1704,2859,1867,2864,2483,1843,1831,1870,3069,2631,2958,2438,2091,2417,2294,2715,2009,2094,2000,3343,3250,2886,1958,2131,2597,2734,2192,2808,2754,1907,3376,1727,3003,2729,2591,2957,2013,3342,2802,2196,3149,1952,2854,1892,2144,1701,1886,2044,2420,2711,2204,2160,2402,3346,3145,2127,2035,1914,2650,1881,2183,3328,2235,2072,3025,2063,2938,2410,2325,2535,2824,1745,3031,2955,2748,1825,3005,2515,2547,2370,2736,1987,1932,2865,2299,3075,2968,2635,2312,2844,2159,1962,3011,2526,2168,2470}'::bigint[]))
+                    Index Searches: 1
+                    Buffers: shared hit=22
+Planning:
+  Buffers: shared hit=37
+Planning Time: 0.225 ms
+Execution Time: 11.029 ms
