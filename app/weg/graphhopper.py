@@ -25,8 +25,9 @@ PROFILE = {
     Fortbewegungsart.MIT_FAHRZEUG: "car",
 }
 
-# Gesamtfrist für Verbindung UND Antwort zusammen
-DEADLINE_S = 1.0
+# Gesamtfrist für Verbindung UND Antwort zusammen. 0,9 s statt 1,0 s, damit die gesamte
+# Antwort (inkl. Django, DB-Abfrage und Luftlinie, ca. 40 ms) beim Ausfall unter 1 s bleibt.
+DEADLINE_S = 0.9
 
 # Threads für die HTTP-Aufrufe; ein hängender Aufruf belegt seinen Thread höchstens bis zum Socket-Timeout
 _ausfuehrer = ThreadPoolExecutor(max_workers=16, thread_name_prefix="graphhopper")

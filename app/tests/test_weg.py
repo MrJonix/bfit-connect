@@ -93,7 +93,7 @@ def test_profil_je_fortbewegungsart(aufrufe, art, profil):
 # --------------------------------------------------------------------------- Ausfälle → Luftlinie
 
 @pytest.mark.django_db
-def test_timeout_liefert_luftlinie_in_unter_1_2_s(aufrufe, restaurant):
+def test_timeout_liefert_luftlinie_in_unter_1_s(aufrufe, restaurant):
     def haengt(url):
         time.sleep(2.5)
         return Antwort(GH_ANTWORT)
@@ -105,7 +105,7 @@ def test_timeout_liefert_luftlinie_in_unter_1_2_s(aufrufe, restaurant):
 
     assert weg.quelle == "luftlinie"
     assert weg.hinweis == HINWEIS_NICHT_ERREICHBAR
-    assert 0.9 < dauer < 1.2
+    assert graphhopper.DEADLINE_S - 0.05 < dauer < 1.0
 
 
 @pytest.mark.django_db
