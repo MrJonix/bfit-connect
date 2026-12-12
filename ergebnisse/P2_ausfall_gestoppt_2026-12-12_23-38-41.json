@@ -1,0 +1,338 @@
+{
+  "name": "P2_ausfall_gestoppt",
+  "zeitstempel": "2026-12-12T23:38:41.247172+01:00",
+  "kommandozeile": "/Users/mrjonix/.pyenv/versions/3.11.9/bin/python3 scripts/messen.py --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss' --url 'http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss' -n 50 --warmup 5 --name P2_ausfall_gestoppt",
+  "parameter": {
+    "urls": [
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss"
+    ],
+    "n": 50,
+    "warmup": 5,
+    "timeout_s": 10.0
+  },
+  "rechner": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.11.9",
+    "cpu_anzahl": 10
+  },
+  "zusammenfassung": {
+    "anzahl": 50,
+    "fehler": 0,
+    "median_ms": 11.53,
+    "p95_ms": 12.38,
+    "max_ms": 13.68
+  },
+  "messungen": [
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "ms": 11.514,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "ms": 11.083,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "ms": 11.381,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "ms": 12.146,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "ms": 11.507,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "ms": 11.531,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "ms": 11.711,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "ms": 11.35,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "ms": 10.802,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss",
+      "ms": 11.719,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "ms": 11.529,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "ms": 11.116,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "ms": 11.41,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "ms": 11.315,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "ms": 12.298,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "ms": 11.247,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "ms": 11.389,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "ms": 12.384,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "ms": 11.933,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss",
+      "ms": 10.865,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "ms": 11.803,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "ms": 11.0,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "ms": 11.709,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "ms": 12.055,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "ms": 11.578,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "ms": 11.345,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "ms": 11.419,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "ms": 11.545,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "ms": 11.108,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss",
+      "ms": 11.737,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "ms": 11.338,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "ms": 11.795,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "ms": 11.443,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "ms": 11.568,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "ms": 11.192,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "ms": 11.607,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "ms": 11.502,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "ms": 11.12,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "ms": 12.033,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss",
+      "ms": 13.681,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3401&art=zu_fuss",
+      "ms": 13.629,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3402&art=zu_fuss",
+      "ms": 12.127,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3403&art=zu_fuss",
+      "ms": 11.403,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3404&art=zu_fuss",
+      "ms": 11.638,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3405&art=zu_fuss",
+      "ms": 11.686,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3406&art=zu_fuss",
+      "ms": 12.063,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3407&art=zu_fuss",
+      "ms": 11.89,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3408&art=zu_fuss",
+      "ms": 11.267,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3409&art=zu_fuss",
+      "ms": 11.122,
+      "status": 200,
+      "fehler": null
+    },
+    {
+      "url": "http://localhost:8000/api/weg?start_lat=47.6586&start_lon=9.1772&restaurant_id=3410&art=zu_fuss",
+      "ms": 11.788,
+      "status": 200,
+      "fehler": null
+    }
+  ]
+}
