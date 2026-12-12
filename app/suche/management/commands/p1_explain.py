@@ -4,7 +4,6 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import connection
-from django.utils import timezone
 
 from bestand.models import Gericht
 from suche.logik import Filter, Suchanfrage, gericht_bedingung, restaurant_queryset
@@ -33,7 +32,7 @@ class Command(BaseCommand):
         ids = list(haupt.values_list("pk", flat=True))
         # entspricht der Prefetch-Abfrage für Gerichte (über die Speisekarten der Treffer)
         gerichte = Gericht.objects.filter(
-            gericht_bedingung(filter_, timezone.localdate()), speisekarte__restaurant_id__in=ids
+            gericht_bedingung(filter_), speisekarte__restaurant_id__in=ids
         ).order_by("pk")
 
         teile = [

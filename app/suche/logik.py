@@ -7,7 +7,7 @@ Datenbankzugriff: höchstens 3 SQL-Abfragen je Suche
   3. passende Gerichte der Treffer (Prefetch mit gefiltertem Queryset)
 """
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from django.contrib.gis.db.models.functions import Distance
 from django.contrib.gis.geos import Point
@@ -127,18 +127,14 @@ class Treffer:
 
 # --------------------------------------------------------------------------- Bausteine
 
-def gericht_bedingung(filter_, heute):
+def gericht_bedingung(filter_):
     """Q-Objekt für Gerichte, die zum Gericht-Filter passen (leer: alle)."""
     bedingung = Q()
     if filter_.ernaehrungsform is not None:
         bedingung &= Q(ernaehrungsform__in=AKZEPTIERTE_FORMEN[filter_.ernaehrungsform])
     if filter_.ausgeschlossene_allergene:
-        # fehlende oder veraltete Allergenangabe schließt bei Allergenfilter aus
-        bedingung &= (
-            ~Q(allergene__overlap=sorted(filter_.ausgeschlossene_allergene))
-            & Q(allergene_angegeben=True)
-            & Q(zuletzt_bestaetigt_am__gte=heute - Gericht.PFLEGEINTERVALL)
-        )
+        # fehlende Allergenangabe schließt bei Allergenfilter aus
+        bedingung &= ~Q(allergene__overlap=sorted(filter_.ausgeschlossene_allergene)) & Q(allergene_angegeben=True)
     return bedingung
 
 
@@ -156,9 +152,8 @@ def geoeffnet_bedingung(zeitpunkt):
     return tagsueber | ueber_mitternacht_beginn | ueber_mitternacht_ende
 
 
-def restaurant_queryset(anfrage, heute=None):
+def restaurant_queryset(anfrage):
     """Hauptabfrage: Restaurants im Umkreis mit allen Restaurant- und Gericht-Filtern, nach Entfernung."""
-    heute = heute or timezone.localdate()
     f = anfrage.filter
     standort = anfrage.standort
 
@@ -177,7 +172,7 @@ def restaurant_queryset(anfrage, heute=None):
         ))
     if f.hat_gericht_filter:
         qs = qs.filter(Exists(
-            Gericht.objects.filter(gericht_bedingung(f, heute), speisekarte__restaurant=OuterRef("pk"))
+            Gericht.objects.filter(gericht_bedingung(f), speisekarte__restaurant=OuterRef("pk"))
         ))
 
     vegane = (
@@ -196,11 +191,10 @@ def restaurant_queryset(anfrage, heute=None):
     )
 
 
-def suchanfrage_beantworten(anfrage, heute=None):
+def suchanfrage_beantworten(anfrage):
     """SF-07: liefert die Treffer zur Suchanfrage, sortiert nach Entfernung."""
-    heute = heute or timezone.localdate()
-    gerichte = Gericht.objects.filter(gericht_bedingung(anfrage.filter, heute)).order_by("pk")
-    qs = restaurant_queryset(anfrage, heute).prefetch_related(
+    gerichte = Gericht.objects.filter(gericht_bedingung(anfrage.filter)).order_by("pk")
+    qs = restaurant_queryset(anfrage).prefetch_related(
         Prefetch(
             "speisekarten",
             queryset=Speisekarte.objects.order_by("pk").prefetch_related(

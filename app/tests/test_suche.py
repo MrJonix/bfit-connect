@@ -1,13 +1,12 @@
 """P1 Suche (SF-07) mit kleinen, von Hand angelegten Daten."""
 import math
-from datetime import datetime, time, timedelta
+from datetime import datetime, time
 from decimal import Decimal
 
 import pytest
 from django.contrib.gis.geos import Point
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
-from django.utils import timezone
 
 from bestand.models import Gericht, Oeffnungszeit, Restaurant, Speisekarte
 from suche.logik import Filter, Suchanfrage, Suchfehler, suchanfrage_beantworten
@@ -28,12 +27,11 @@ def restaurant(name, meter=100, **felder):
     return Restaurant.objects.create(name=name, lage=punkt_nach_norden(meter), **felder)
 
 
-def gericht(r, name, form="vegan", allergene=(), angegeben=True, alter_tage=0):
+def gericht(r, name, form="vegan", allergene=(), angegeben=True):
     karte = r.speisekarten.first() or Speisekarte.objects.create(restaurant=r)
     return Gericht.objects.create(
         speisekarte=karte, name=name, preis=Decimal("9.90"), ernaehrungsform=form,
         allergene=list(allergene), allergene_angegeben=angegeben,
-        zuletzt_bestaetigt_am=timezone.localdate() - timedelta(days=alter_tage),
     )
 
 
@@ -110,11 +108,10 @@ def test_allergenfilter_milch():
     r = restaurant("lokal")
     gericht(r, "mit_milch", allergene=["milch"])
     gericht(r, "ohne_angabe", angegeben=False)
-    gericht(r, "veraltet", alter_tage=181)
     gericht(r, "passt", allergene=["senf"])
     treffer = suche(ausgeschlossene_allergene=["milch"])
     assert gerichtnamen(treffer) == {"passt"}
-    assert all(g.allergenangabe_aktuell for t in treffer for g in t.passende_gerichte)
+    assert all(g.allergene_angegeben for t in treffer for g in t.passende_gerichte)
 
 
 @pytest.mark.django_db
@@ -129,10 +126,9 @@ def test_allergenfilter_ohne_passendes_gericht_kein_treffer():
 def test_ohne_allergenfilter_gericht_ohne_angabe_gekennzeichnet():
     r = restaurant("lokal")
     gericht(r, "ohne_angabe", angegeben=False)
-    gericht(r, "veraltet", alter_tage=181)
-    gericht(r, "aktuell")
-    kennzeichnung = {g.name: g.allergenangabe_aktuell for g in suche()[0].passende_gerichte}
-    assert kennzeichnung == {"ohne_angabe": False, "veraltet": False, "aktuell": True}
+    gericht(r, "angegeben")
+    kennzeichnung = {g.name: g.allergene_angegeben for g in suche()[0].passende_gerichte}
+    assert kennzeichnung == {"ohne_angabe": False, "angegeben": True}
 
 
 @pytest.mark.django_db
@@ -203,9 +199,9 @@ def test_endpunkt_liefert_json(client):
     t = daten["treffer"][0]
     assert set(t) == {"id", "name", "entfernung_m", "lage", "preisniveau", "kuechen",
                       "anzahl_vegane_gerichte", "passende_gerichte"}
-    assert t["passende_gerichte"][0]["allergenangabe_aktuell"] is False
+    assert t["passende_gerichte"][0]["allergene_angegeben"] is False
     assert set(t["passende_gerichte"][0]) == {"id", "name", "preis", "ernaehrungsform", "allergene",
-                                              "allergenangabe_aktuell"}
+                                              "allergene_angegeben"}
 
 
 @pytest.mark.django_db

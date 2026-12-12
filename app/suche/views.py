@@ -85,7 +85,7 @@ def treffer_als_dict(treffer):
                 "preis": str(g.preis),  # als Text, damit der Betrag exakt bleibt
                 "ernaehrungsform": g.ernaehrungsform,
                 "allergene": g.allergene,
-                "allergenangabe_aktuell": g.allergenangabe_aktuell,
+                "allergene_angegeben": g.allergene_angegeben,
             }
             for g in treffer.passende_gerichte
         ],
