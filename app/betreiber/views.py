@@ -127,9 +127,8 @@ def _gericht_speichern(form, karte):
     gericht = form.save(commit=False)
     gericht.speisekarte = karte
     gericht.allergene = sorted(form.cleaned_data.get("allergene") or [])
-    # Allergene durch den Betreiber gespeichert → angegeben, Stand der Angabe = heute
+    # Allergene durch den Betreiber gespeichert → angegeben
     gericht.allergene_angegeben = True
-    gericht.zuletzt_bestaetigt_am = timezone.localdate()
     gericht.save()
     return gericht
 

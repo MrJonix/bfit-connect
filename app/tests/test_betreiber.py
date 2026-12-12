@@ -100,7 +100,7 @@ def test_kompletter_ablauf(client, admin_client, lokal, django_user_model):
     assert antwort.status_code == 302
     gericht = Gericht.objects.get(speisekarte__restaurant=lokal)
     assert gericht.allergene == ["glutenhaltiges_getreide", "milch"]
-    assert gericht.allergene_angegeben is True and gericht.zuletzt_bestaetigt_am == timezone.localdate()
+    assert gericht.allergene_angegeben is True
     assert gericht.preis == Decimal("9.50")
 
     # Gericht bearbeiten (keine Allergene)
@@ -230,7 +230,7 @@ def test_admin_login_ebenfalls_gesperrt(client, db):
 def _zustand():
     return (list(Restaurant.objects.order_by("pk").values_list("pk", "name", "betreiberangaben_stand")),
             list(Gericht.objects.order_by("pk").values_list("pk", "name", "preis", "allergene",
-                                                            "zuletzt_bestaetigt_am")),
+                                                            "allergene_angegeben")),
             list(Speisekarte.objects.order_by("pk").values_list("pk", "verweis")))
 
 
