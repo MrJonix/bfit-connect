@@ -86,6 +86,16 @@ Model-Änderungen am gemeinsamen Bestand bitte abstimmen und mit
 `docker compose exec app python manage.py makemigrations bestand` als eigene Migration einchecken.
 Ein Test prüft, dass Models und Migrationen zusammenpassen.
 
+## Datenquelle OpenStreetMap
+
+Kartendaten und Restaurantdaten aus OpenStreetMap: **© OpenStreetMap-Mitwirkende**, verfügbar unter der
+Open Database License (ODbL 1.0), <https://www.openstreetmap.org/copyright>. Der Auszug stammt von Geofabrik
+(siehe `data/README.md`). Übernahme in den Bestand (P3):
+
+```bash
+docker compose exec app python manage.py uebernahme --datei /data/region.osm.pbf --quelle OpenStreetMap
+```
+
 ## 9. Abweichungen
 
 Versionen geprüft am 12.12.2026 (Docker Hub, PyPI, GitHub Releases):
