@@ -11,5 +11,5 @@ urlpatterns = [
     path("api/suche/", include("suche.urls")),        # P1
     path("api/weg/", include("weg.urls")),            # P2
     path("api/uebernahme/", include("uebernahme.urls")),  # P3
-    path("api/betreiber/", include("betreiber.urls")),    # P4
+    path("betreiber/", include("betreiber.urls")),        # P4 (Betreiberdialog, HTML)
 ]
