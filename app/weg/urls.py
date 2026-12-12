@@ -1,7 +1,10 @@
-"""URLs für P2 Weg (SF-08)."""
+"""URLs für P2 Weg (SF-08). Präfix api/weg kommt aus bfit/urls.py → GET /api/weg."""
+from django.urls import path
+
+from . import views
 
 app_name = "weg"
 
 urlpatterns = [
-    # Platzhalter: Endpunkte für P2 Weg (SF-08) hier eintragen.
+    path("", views.weg, name="weg"),
 ]
