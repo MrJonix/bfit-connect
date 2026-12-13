@@ -101,6 +101,23 @@ Restaurant, Geschwindigkeit plausibel). Karte: Leaflet 1.9.4 und Kacheln werden 
 sind die Kacheln von openstreetmap.de, weil tile.openstreetmap.org ohne `Referer` (z. B. Waterfox) nur
 „Access blocked“ liefert; openstreetmap.org ist oben rechts als Ebene wählbar.
 
+## Simulierte Betreiberdaten (zum Testen der Basis-App)
+
+OSM liefert keine Gerichte, Allergene und Öffnungszeiten. Damit Filter und „nur geöffnete“ testbar sind, simuliert
+`betreiber_simulieren`, dass sich Betreiber echter OSM-Restaurants registrieren (Inhaberschaft bestätigt) und ihre
+Daten pflegen: passende Küche, Preisniveau, Angebot, Öffnungszeiten und 6–18 Gerichte mit Allergenen. Die Gerichte
+passen zur Art (Asia → Currys, Pho, Frühlingsrollen; Café → nur Kaffee und Kuchen; Pizzeria → Pizza/Pasta …), siehe
+`app/betreiber/simulation_katalog.py`. Etwa 10 % der Anträge bleiben unbestätigt (ohne Daten).
+
+```bash
+docker compose exec app python manage.py betreiber_simulieren --anzahl 200          # um Konstanz, 8 km
+docker compose exec app python manage.py betreiber_simulieren --loeschen            # nur Simulation entfernen
+docker compose exec app python manage.py uebernahme --datei /data/region.osm.pbf    # danach: OSM-Küchen zurück
+```
+
+Restaurants mit echtem Betreiber (z. B. aus dem Portal) bleiben unberührt. Die simulierten Konten
+(`…@betreiber.example`) haben kein nutzbares Passwort.
+
 ## Datenquelle OpenStreetMap
 
 Kartendaten und Restaurantdaten aus OpenStreetMap: **© OpenStreetMap-Mitwirkende**, verfügbar unter der
