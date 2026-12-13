@@ -89,6 +89,16 @@ Model-Änderungen am gemeinsamen Bestand bitte abstimmen und mit
 `docker compose exec app python manage.py makemigrations bestand` als eigene Migration einchecken.
 Ein Test prüft, dass Models und Migrationen zusammenpassen.
 
+## Basis-App-Simulation (Test der Schnittstellen)
+
+<http://localhost:8000/basis-app/> simuliert die Mixed-Reality-App: Standort per Klick in die Karte oder per
+Schnellwahl, Umkreis (max. 5 km) und Filter setzen, „Suchen“ ruft `GET /api/suche` auf und zeigt die Treffer
+nummeriert auf der Karte und in der Liste. Ein Klick auf einen Treffer ruft `GET /api/weg` (zu Fuß / mit Fahrzeug)
+auf und zeichnet den Weg (blau = GraphHopper, rot gestrichelt = Luftlinie). Unten stehen die aufgerufene URL,
+HTTP-Status, Antwortzeit, die rohe JSON-Antwort und automatische Prüfungen (z. B. alle Treffer im Umkreis, sortiert,
+Entfernung passt zur selbst berechneten Luftlinie, Filter eingehalten, Weg beginnt am Standort und endet am
+Restaurant, Geschwindigkeit plausibel). Karte: Leaflet 1.9.4 und OSM-Kacheln werden aus dem Internet geladen.
+
 ## Datenquelle OpenStreetMap
 
 Kartendaten und Restaurantdaten aus OpenStreetMap: **© OpenStreetMap-Mitwirkende**, verfügbar unter der

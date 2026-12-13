@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "weg",
     "uebernahme",
     "betreiber",
+    "basisapp",  # Simulation der Basis-App (Testoberfläche für P1/P2)
     "axes",  # Sperre nach Fehlversuchen (P4); als letzte App laut axes-Doku
 ]
 

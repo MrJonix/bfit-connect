@@ -12,4 +12,5 @@ urlpatterns = [
     path("api/weg", include("weg.urls")),             # P2 (ohne Schrägstrich: GET /api/weg)
     path("api/uebernahme/", include("uebernahme.urls")),  # P3
     path("betreiber/", include("betreiber.urls")),        # P4 (Betreiberdialog, HTML)
+    path("basis-app/", include("basisapp.urls")),         # Simulation der Basis-App (ruft P1/P2 auf)
 ]
