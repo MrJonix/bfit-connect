@@ -10,7 +10,7 @@ from django.views.decorators.http import require_POST
 
 from bestand.models import Allergen, Inhaberschaft, Pruefstatus, Restaurant, Restaurantbetreiber, Speisekarte
 
-from .forms import GerichtForm, RegistrierungForm, RestaurantForm, SpeisekarteForm
+from .forms import GerichtForm, OeffnungszeitFormset, RegistrierungForm, RestaurantForm, SpeisekarteForm
 from .zugriff import eigenes_gericht_oder_404, eigenes_restaurant_oder_404
 
 SUCHE_MAX = 20
@@ -74,16 +74,21 @@ def restaurant_bearbeiten(request, restaurant_id):
     restaurant = eigenes_restaurant_oder_404(request.user, restaurant_id)
     if request.method == "POST":
         form = RestaurantForm(request.POST, instance=restaurant)
-        if form.is_valid():
-            restaurant = form.save(commit=False)
-            # Betreiberangaben vor externen Angaben: Stand der Betreiberangaben festhalten
-            restaurant.betreiberangaben_stand = timezone.localdate()
-            restaurant.save()
+        zeiten = OeffnungszeitFormset(request.POST, instance=restaurant, prefix="zeiten")
+        if form.is_valid() and zeiten.is_valid():
+            with transaction.atomic():
+                restaurant = form.save(commit=False)
+                # Betreiberangaben vor externen Angaben: Stand der Betreiberangaben festhalten
+                restaurant.betreiberangaben_stand = timezone.localdate()
+                restaurant.save()
+                zeiten.save()
             messages.success(request, "Restaurantangaben gespeichert.")
             return redirect("betreiber:restaurant", restaurant_id=restaurant.pk)
     else:
         form = RestaurantForm(instance=restaurant)
-    return render(request, "betreiber/restaurant.html", {"restaurant": restaurant, "form": form})
+        zeiten = OeffnungszeitFormset(instance=restaurant, prefix="zeiten",
+                                      queryset=restaurant.oeffnungszeiten.order_by("pk"))
+    return render(request, "betreiber/restaurant.html", {"restaurant": restaurant, "form": form, "zeiten": zeiten})
 
 
 def _speisekarte(restaurant):

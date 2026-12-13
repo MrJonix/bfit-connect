@@ -12,7 +12,8 @@ from django.core import mail
 from django.urls import reverse
 from django.utils import timezone
 
-from bestand.models import Gericht, Inhaberschaft, Pruefstatus, Restaurant, Restaurantbetreiber, Speisekarte
+from bestand.models import (Gericht, Inhaberschaft, Oeffnungszeit, Pruefstatus, Restaurant, Restaurantbetreiber,
+                            Speisekarte)
 
 PASSWORT = "Seeufer-Pizza-2026!"
 
@@ -55,6 +56,19 @@ def bestaetigter_betreiber(name, restaurant):
     Inhaberschaft.objects.create(restaurant=restaurant, betreiber=betreiber, status=Pruefstatus.BESTAETIGT,
                                  geprueft_am=timezone.localdate())
     return user
+
+
+def restaurant_daten(name="Pizzeria Roma am Markt", zeiten=(), vorhanden=0, **weitere):
+    """POST-Daten der Seite Restaurantangaben inkl. Formset Öffnungszeiten (Präfix „zeiten“)."""
+    daten = {"name": name, "strasse": "Marktstätte", "hausnummer": "5", "postleitzahl": "78462", "ort": "Konstanz",
+             "land": "Deutschland", "kuechen": ["italienisch"], "preisniveau": "mittel", "angebot": ["vegetarisch"],
+             "zeiten-TOTAL_FORMS": str(len(zeiten)), "zeiten-INITIAL_FORMS": str(vorhanden),
+             "zeiten-MIN_NUM_FORMS": "0", "zeiten-MAX_NUM_FORMS": "1000"}
+    for i, zeile in enumerate(zeiten):
+        for feld, wert in zeile.items():
+            daten[f"zeiten-{i}-{feld}"] = wert
+    daten.update(weitere)
+    return daten
 
 
 def gericht_daten(**abweichend):
@@ -111,14 +125,13 @@ def test_kompletter_ablauf(client, admin_client, lokal, django_user_model):
 
     # 5. Restaurantangaben bearbeiten → betreiberangaben_stand = heute
     assert lokal.betreiberangaben_stand is None
-    antwort = betreiber_client.post(reverse("betreiber:restaurant", args=[lokal.pk]), {
-        "name": "Pizzeria Roma am Markt", "strasse": "Marktstätte", "hausnummer": "5", "postleitzahl": "78462",
-        "ort": "Konstanz", "land": "Deutschland", "kuechen": ["italienisch"], "preisniveau": "mittel",
-        "angebot": ["vegetarisch"]})
+    antwort = betreiber_client.post(reverse("betreiber:restaurant", args=[lokal.pk]), restaurant_daten(zeiten=[
+        {"tag": "montag", "von": "11:30", "bis": "14:00"}, {"tag": "freitag", "von": "18:00", "bis": "02:00"}]))
     assert antwort.status_code == 302
     lokal.refresh_from_db()
     assert lokal.name == "Pizzeria Roma am Markt" and lokal.kuechen == ["italienisch"]
     assert lokal.betreiberangaben_stand == timezone.localdate()
+    assert sorted(map(str, lokal.oeffnungszeiten.all())) == ["Freitag 18:00–02:00", "Montag 11:30–14:00"]
 
 
 def test_registrierung_prueft_passwort_und_restaurant(client, lokal):
@@ -302,6 +315,44 @@ def test_nicht_angemeldet_weiterleitung(client, db, name, args):
     url = reverse(f"betreiber:{name}", args=args)
     antwort = client.get(url)
     assert antwort.status_code == 302 and antwort.url == f"{settings.LOGIN_URL}?next={url}"
+
+
+# --------------------------------------------------------------------------- Öffnungszeiten
+
+def test_oeffnungszeiten_aendern_loeschen_und_pruefen(client, lokal):
+    bestaetigter_betreiber("wirt", lokal)
+    zeit = Oeffnungszeit.objects.create(restaurant=lokal, tag="montag", von="11:00", bis="14:00")
+    anmelden(client, "wirt@example.org")
+    url = reverse("betreiber:restaurant", args=[lokal.pk])
+    assert 'type="time"' in client.get(url).content.decode()
+
+    # von = bis → Formularfehler, nichts gespeichert
+    antwort = client.post(url, restaurant_daten(zeiten=[
+        {"id": zeit.pk, "tag": "montag", "von": "11:00", "bis": "14:00"},
+        {"tag": "dienstag", "von": "10:00", "bis": "10:00"}], vorhanden=1))
+    assert antwort.status_code == 200 and "dürfen nicht gleich sein" in antwort.content.decode()
+    assert lokal.oeffnungszeiten.count() == 1
+
+    # ändern und löschen
+    client.post(url, restaurant_daten(zeiten=[
+        {"id": zeit.pk, "tag": "montag", "von": "11:00", "bis": "14:00", "DELETE": "on"},
+        {"tag": "dienstag", "von": "10:00", "bis": "15:30"}], vorhanden=1))
+    assert [str(z) for z in lokal.oeffnungszeiten.all()] == ["Dienstag 10:00–15:30"]
+
+
+def test_fremde_oeffnungszeit_nicht_aenderbar(client, lokal):
+    fremd = Restaurant.objects.create(name="Fremdes Lokal", lage=Point(9.18, 47.66, srid=4326))
+    fremde_zeit = Oeffnungszeit.objects.create(restaurant=fremd, tag="montag", von="08:00", bis="12:00")
+    bestaetigter_betreiber("wirt", lokal)
+    anmelden(client, "wirt@example.org")
+    # fremde Öffnungszeit-ID im Formset des eigenen Restaurants: ändern und löschen wirken nie auf die fremde
+    url = reverse("betreiber:restaurant", args=[lokal.pk])
+    for extra in ({"DELETE": "on"}, {}):
+        client.post(url, restaurant_daten(zeiten=[
+            {"id": fremde_zeit.pk, "tag": "sonntag", "von": "00:00", "bis": "01:00", **extra}], vorhanden=1))
+        fremde_zeit.refresh_from_db()
+        assert str(fremde_zeit) == "Montag 08:00–12:00" and fremde_zeit.restaurant == fremd
+    assert Oeffnungszeit.objects.filter(restaurant=fremd).count() == 1
 
 
 # --------------------------------------------------------------------------- Formularregeln

@@ -4,7 +4,7 @@ from decimal import Decimal
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
 
-from bestand.models import Allergen, Ernaehrungsform, Gericht, Kueche, Restaurant, Speisekarte
+from bestand.models import Allergen, Ernaehrungsform, Gericht, Kueche, Oeffnungszeit, Restaurant, Speisekarte
 
 
 class RegistrierungForm(forms.Form):
@@ -63,6 +63,28 @@ class RestaurantForm(forms.ModelForm):
         fields = ["name", "strasse", "hausnummer", "postleitzahl", "ort", "land", "kuechen", "preisniveau", "angebot"]
         labels = {"name": "Name", "strasse": "Straße", "hausnummer": "Hausnummer", "postleitzahl": "PLZ",
                   "ort": "Ort", "land": "Land", "preisniveau": "Preisniveau"}
+
+
+class OeffnungszeitForm(forms.ModelForm):
+    class Meta:
+        model = Oeffnungszeit
+        fields = ["tag", "von", "bis"]
+        labels = {"tag": "Tag", "von": "von", "bis": "bis"}
+        widgets = {"von": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+                   "bis": forms.TimeInput(attrs={"type": "time"}, format="%H:%M")}
+
+    def clean(self):
+        daten = super().clean()
+        if daten.get("von") and daten.get("bis") and daten["von"] == daten["bis"]:
+            raise forms.ValidationError("„von“ und „bis“ dürfen nicht gleich sein.")
+        return daten
+
+
+# Öffnungszeiten als Formset am Restaurant; „bis“ vor „von“ bedeutet: endet am Folgetag.
+# Das Formset bearbeitet nur Öffnungszeiten dieses Restaurants (fremde IDs werden abgewiesen).
+OeffnungszeitFormset = forms.inlineformset_factory(
+    Restaurant, Oeffnungszeit, form=OeffnungszeitForm, extra=2, can_delete=True,
+)
 
 
 class SpeisekarteForm(forms.ModelForm):
