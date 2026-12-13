@@ -1,32 +1,34 @@
 $ docker compose exec app pytest tests/test_betreiber.py -vv
-# nach Entfernen von zuletzt_bestaetigt_am (Migration 0002), 2026-12-13 00:35 CET; im Container ist /app das Arbeitsverzeichnis, daher tests/ statt app/tests/
+# nach Ergänzen der Öffnungszeiten, 2026-12-13 02:03 CET; im Container ist /app das Arbeitsverzeichnis, daher tests/ statt app/tests/
 ============================= test session starts ==============================
 platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.14
 django: version: 5.2.20, settings: bfit.settings (from ini)
 rootdir: /app
 configfile: pytest.ini
 plugins: django-4.14.0
-collecting ... collected 20 items
+collecting ... collected 22 items
 
-tests/test_betreiber.py::test_kompletter_ablauf PASSED                   [  5%]
-tests/test_betreiber.py::test_registrierung_prueft_passwort_und_restaurant PASSED [ 10%]
-tests/test_betreiber.py::test_registrierung_suche PASSED                 [ 15%]
-tests/test_betreiber.py::test_zweite_bestaetigung_fehlermeldung PASSED   [ 20%]
-tests/test_betreiber.py::test_ablehnen_mail_und_kein_zugriff PASSED      [ 25%]
-tests/test_betreiber.py::test_admin_liste_filter_und_spalten PASSED      [ 30%]
-tests/test_betreiber.py::test_sperre_nach_sechs_fehlversuchen PASSED     [ 35%]
-tests/test_betreiber.py::test_sperre_aufheben_durch_reset PASSED         [ 40%]
-tests/test_betreiber.py::test_admin_login_ebenfalls_gesperrt PASSED      [ 45%]
-tests/test_betreiber.py::test_fremdes_restaurant_immer_404 PASSED        [ 50%]
-tests/test_betreiber.py::test_nur_post_fuer_aenderungen PASSED           [ 55%]
-tests/test_betreiber.py::test_csrf_aktiv PASSED                          [ 60%]
-tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[uebersicht-args0] PASSED [ 65%]
-tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[restaurant-args1] PASSED [ 70%]
-tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[speisekarte-args2] PASSED [ 75%]
-tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[gericht-args3] PASSED [ 80%]
-tests/test_betreiber.py::test_preis_nicht_positiv_formularfehler[0] PASSED [ 85%]
+tests/test_betreiber.py::test_kompletter_ablauf PASSED                   [  4%]
+tests/test_betreiber.py::test_registrierung_prueft_passwort_und_restaurant PASSED [  9%]
+tests/test_betreiber.py::test_registrierung_suche PASSED                 [ 13%]
+tests/test_betreiber.py::test_zweite_bestaetigung_fehlermeldung PASSED   [ 18%]
+tests/test_betreiber.py::test_ablehnen_mail_und_kein_zugriff PASSED      [ 22%]
+tests/test_betreiber.py::test_admin_liste_filter_und_spalten PASSED      [ 27%]
+tests/test_betreiber.py::test_sperre_nach_sechs_fehlversuchen PASSED     [ 31%]
+tests/test_betreiber.py::test_sperre_aufheben_durch_reset PASSED         [ 36%]
+tests/test_betreiber.py::test_admin_login_ebenfalls_gesperrt PASSED      [ 40%]
+tests/test_betreiber.py::test_fremdes_restaurant_immer_404 PASSED        [ 45%]
+tests/test_betreiber.py::test_nur_post_fuer_aenderungen PASSED           [ 50%]
+tests/test_betreiber.py::test_csrf_aktiv PASSED                          [ 54%]
+tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[uebersicht-args0] PASSED [ 59%]
+tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[restaurant-args1] PASSED [ 63%]
+tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[speisekarte-args2] PASSED [ 68%]
+tests/test_betreiber.py::test_nicht_angemeldet_weiterleitung[gericht-args3] PASSED [ 72%]
+tests/test_betreiber.py::test_oeffnungszeiten_aendern_loeschen_und_pruefen PASSED [ 77%]
+tests/test_betreiber.py::test_fremde_oeffnungszeit_nicht_aenderbar PASSED [ 81%]
+tests/test_betreiber.py::test_preis_nicht_positiv_formularfehler[0] PASSED [ 86%]
 tests/test_betreiber.py::test_preis_nicht_positiv_formularfehler[-3.50] PASSED [ 90%]
 tests/test_betreiber.py::test_allergene_pflichtangabe PASSED             [ 95%]
 tests/test_betreiber.py::test_letztes_gericht_ohne_verweis_nicht_loeschbar PASSED [100%]
 
-============================== 20 passed in 6.16s ==============================
+============================== 22 passed in 5.41s ==============================
