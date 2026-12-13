@@ -74,13 +74,16 @@ läuft also mit jedem Python ≥ 3.9 auf dem Host.
 
 ## 8. Aufteilung
 
-| App | Prototyp | Endpunkte unter |
-|---|---|---|
-| `bestand` | gemeinsames Fachklassenmodell, Admin, Generator, `/api/health` | – |
-| `suche` | P1 Suche (SF-07) | `/api/suche` |
-| `weg` | P2 Weg (SF-08), GraphHopper über `settings.GRAPHHOPPER_URL` | `/api/weg/` |
-| `uebernahme` | P3 Übernahmelauf (SF-04), OSM-Auszug unter `/data` im graphhopper-Container bzw. `data/` | `/api/uebernahme/` |
-| `betreiber` | P4 Dialoge (SF-01–03, 05, 06) | `/api/betreiber/` |
+| App | Prototyp | Zugang | Bericht |
+|---|---|---|---|
+| `bestand` | gemeinsames Fachklassenmodell, Admin, Generator, `/api/health` | `/admin/` | – |
+| `suche` | P1 Suche (SF-07) | `GET /api/suche?lat=…&lon=…&umkreis=…` | `ergebnisse/P1.md` |
+| `weg` | P2 Weg (SF-08), GraphHopper über `settings.GRAPHHOPPER_URL` | `GET /api/weg?start_lat=…&start_lon=…&restaurant_id=…&art=zu_fuss` | `ergebnisse/P2.md` |
+| `uebernahme` | P3 Übernahmelauf (SF-04), OSM-Auszug in `data/` (im app-Container `/data`) | Befehl `python manage.py uebernahme --datei /data/region.osm.pbf` | `ergebnisse/P3.md` |
+| `betreiber` | P4 Betreiber- und Verwaltungsdialog (SF-01–03, 05, 06) | `/betreiber/` (Betreiber), `/admin/` (Verwaltung) | `ergebnisse/P4.md` |
+
+Alle vier Prototypen sind auf `master` zusammengeführt und laufen gemeinsam (eine Datenbank, ein app-Container).
+Migration `bestand/0002` entfernt `Gericht.zuletzt_bestaetigt_am` („Gericht bestätigen“ ist nicht mehr im Entwurf).
 
 Model-Änderungen am gemeinsamen Bestand bitte abstimmen und mit
 `docker compose exec app python manage.py makemigrations bestand` als eigene Migration einchecken.
