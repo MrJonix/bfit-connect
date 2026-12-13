@@ -55,22 +55,6 @@ def _gericht(**felder):
     return Gericht(**werte)
 
 
-def test_allergenangabe_nicht_angegeben():
-    assert _gericht(allergene_angegeben=False).allergenangabe_aktuell is False
-
-
-def test_allergenangabe_angegeben_und_frisch():
-    assert _gericht(allergene_angegeben=True).allergenangabe_aktuell is True
-
-
-def test_allergenangabe_angegeben_und_181_tage_alt():
-    alt = timezone.localdate() - timedelta(days=181)
-    gericht = _gericht(allergene_angegeben=True, zuletzt_bestaetigt_am=alt)
-    assert gericht.allergenangabe_aktuell is False
-    gericht.bestaetigen()
-    assert gericht.allergenangabe_aktuell is True
-
-
 @pytest.mark.django_db
 def test_preis_muss_positiv_sein(restaurant):
     karte = Speisekarte.objects.create(restaurant=restaurant)

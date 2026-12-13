@@ -22,8 +22,7 @@ class OeffnungszeitInline(admin.TabularInline):
 class GerichtInline(admin.TabularInline):
     model = Gericht
     extra = 0
-    fields = ("name", "preis", "ernaehrungsform", "allergene", "allergene_angegeben",
-              "zuletzt_bestaetigt_am")
+    fields = ("name", "preis", "ernaehrungsform", "allergene", "allergene_angegeben")
 
 
 @admin.register(Restaurant)
@@ -45,8 +44,7 @@ class SpeisekarteAdmin(admin.ModelAdmin):
 
 @admin.register(Gericht)
 class GerichtAdmin(admin.ModelAdmin):
-    list_display = ("name", "speisekarte", "preis", "ernaehrungsform", "allergene_angegeben",
-                    "zuletzt_bestaetigt_am")
+    list_display = ("name", "speisekarte", "preis", "ernaehrungsform", "allergene_angegeben")
     list_filter = ("ernaehrungsform", "allergene_angegeben")
     search_fields = ("name",)
     raw_id_fields = ("speisekarte",)

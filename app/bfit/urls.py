@@ -8,7 +8,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health", health, name="health"),
     # Endpunkte der Prototypen
-    path("api/suche/", include("suche.urls")),        # P1
+    path("api/suche", include("suche.urls")),         # P1 (ohne Schrägstrich: GET /api/suche)
     path("api/weg/", include("weg.urls")),            # P2
     path("api/uebernahme/", include("uebernahme.urls")),  # P3
     path("api/betreiber/", include("betreiber.urls")),    # P4

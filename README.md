@@ -53,7 +53,7 @@ docker compose exec app python manage.py testdaten_erzeugen --restaurants 1700 -
 
 Mit `--loeschen` werden vorher alle Restaurants der Quelle „Testdaten“ entfernt.
 Erzeugt 1.700 Restaurants im Umkreis von 10 km um Konstanz und 85.000 Gerichte in ca. 4 s
-(15 % vegan, 25 % vegetarisch, 10 % ohne Allergenangabe, 15 % älter als 180 Tage).
+(15 % vegan, 25 % vegetarisch, 10 % ohne Allergenangabe).
 
 ## 6. Tests
 
@@ -77,7 +77,7 @@ läuft also mit jedem Python ≥ 3.9 auf dem Host.
 | App | Prototyp | Endpunkte unter |
 |---|---|---|
 | `bestand` | gemeinsames Fachklassenmodell, Admin, Generator, `/api/health` | – |
-| `suche` | P1 Suche (SF-07) | `/api/suche/` |
+| `suche` | P1 Suche (SF-07) | `/api/suche` |
 | `weg` | P2 Weg (SF-08), GraphHopper über `settings.GRAPHHOPPER_URL` | `/api/weg/` |
 | `uebernahme` | P3 Übernahmelauf (SF-04), OSM-Auszug unter `/data` im graphhopper-Container bzw. `data/` | `/api/uebernahme/` |
 | `betreiber` | P4 Dialoge (SF-01–03, 05, 06) | `/api/betreiber/` |
