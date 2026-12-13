@@ -3,3 +3,10 @@ Django==5.2.20
 psycopg[binary]==3.3.10
 pytest==9.2.0
 pytest-django==4.14.0
+osmium==4.4.0
+# Abhängigkeiten von osmium (ebenfalls exakt gepinnt)
+requests==2.34.2
+urllib3==2.8.0
+idna==3.22
+certifi==2026.11.20
+charset-normalizer==3.5.3
