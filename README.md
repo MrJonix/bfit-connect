@@ -97,7 +97,9 @@ nummeriert auf der Karte und in der Liste. Ein Klick auf einen Treffer ruft `GET
 auf und zeichnet den Weg (blau = GraphHopper, rot gestrichelt = Luftlinie). Unten stehen die aufgerufene URL,
 HTTP-Status, Antwortzeit, die rohe JSON-Antwort und automatische Prüfungen (z. B. alle Treffer im Umkreis, sortiert,
 Entfernung passt zur selbst berechneten Luftlinie, Filter eingehalten, Weg beginnt am Standort und endet am
-Restaurant, Geschwindigkeit plausibel). Karte: Leaflet 1.9.4 und OSM-Kacheln werden aus dem Internet geladen.
+Restaurant, Geschwindigkeit plausibel). Karte: Leaflet 1.9.4 und Kacheln werden aus dem Internet geladen; Standard
+sind die Kacheln von openstreetmap.de, weil tile.openstreetmap.org ohne `Referer` (z. B. Waterfox) nur
+„Access blocked“ liefert; openstreetmap.org ist oben rechts als Ebene wählbar.
 
 ## Datenquelle OpenStreetMap
 

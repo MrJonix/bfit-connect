@@ -7,9 +7,20 @@ const form = $("suchform");
 
 // ------------------------------------------------------------------ Karte
 const karte = L.map("karte").setView([47.6586, 9.1772], 14);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "© OpenStreetMap-Mitwirkende",
-}).addTo(karte);
+// Standard: Kacheln von OpenStreetMap Deutschland (FOSSGIS). Die Kachelserver von openstreetmap.org (und CARTO)
+// verlangen einen Referer; Browser wie Waterfox senden ihn an fremde Seiten nicht und bekommen dann
+// „Access blocked“- bzw. „API key required“-Kacheln. openstreetmap.org bleibt als Ebene wählbar.
+const kartenstile = {
+  "OSM Deutschland (Standard)": L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
+    maxZoom: 18, attribution: "© OpenStreetMap-Mitwirkende, Kacheln: openstreetmap.de",
+  }),
+  "OpenStreetMap.org": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, referrerPolicy: "strict-origin-when-cross-origin",
+    attribution: "© OpenStreetMap-Mitwirkende",
+  }),
+};
+kartenstile["OSM Deutschland (Standard)"].addTo(karte);
+L.control.layers(kartenstile, null, { position: "topright" }).addTo(karte);
 
 const startMarker = L.marker([47.6586, 9.1772], { draggable: true, title: "Standort" }).addTo(karte);
 const umkreisKreis = L.circle([47.6586, 9.1772], { radius: 1000, color: "#0b5cad", weight: 1, fillOpacity: 0.05 }).addTo(karte);
