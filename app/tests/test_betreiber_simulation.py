@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.gis.geos import Point
 from django.core.management import call_command
 
-from bestand.models import Gericht, Inhaberschaft, Oeffnungszeit, Pruefstatus, Restaurant, Restaurantbetreiber
+from bestand.models import Speisekarte, Gericht, Inhaberschaft, Oeffnungszeit, Pruefstatus, Restaurant, Restaurantbetreiber
 from betreiber import simulation_katalog as katalog
 
 
@@ -39,6 +39,7 @@ def test_katalog_vollstaendig():
 @pytest.mark.django_db
 def test_simulation_und_loeschen():
     cafe = restaurant("Café am Markt")
+    osm_karte = Speisekarte.objects.create(restaurant=restaurant("Pizzeria Napoli"), verweis="https://napoli.example")
     asia = restaurant("Asia Wok Haus")
     fern = restaurant("Gasthaus weit weg", lat=48.5)  # außerhalb des Umkreises
     vorhanden = restaurant("Pizzeria mit echtem Betreiber")
@@ -60,16 +61,19 @@ def test_simulation_und_loeschen():
     assert asia_gerichte.count() >= 6 and set(asia_gerichte.values_list("name", flat=True)) <= erlaubt["asia"]
     assert not Gericht.objects.filter(allergene_angegeben=False).exists()
     assert asia.kuechen == ["vietnamesisch"]  # ohne OSM-Küche: passende Küche ergänzt
+    # vorhandene Speisekarte (aus OSM) wird weiterverwendet, wie im Portal
+    assert osm_karte.restaurant.speisekarten.count() == 1 and osm_karte.gerichte.count() >= 6
     # nicht im Umkreis bzw. schon vergeben → unberührt
     assert not fern.inhaberschaften.exists()
     assert vorhanden.inhaberschaften.get().betreiber == echter
 
     # erneuter Lauf ersetzt die Simulation statt sie zu verdoppeln
     call_command("betreiber_simulieren", anzahl=10, anteil_offen=0)
-    assert Restaurantbetreiber.objects.count() == 3
+    assert Restaurantbetreiber.objects.count() == 4
 
     call_command("betreiber_simulieren", loeschen=True)
     assert list(Restaurantbetreiber.objects.all()) == [echter]
     assert not Gericht.objects.exists() and not Oeffnungszeit.objects.exists()
+    assert Speisekarte.objects.filter(pk=osm_karte.pk).exists()  # OSM-Karte bleibt
     cafe.refresh_from_db()
     assert cafe.betreiberangaben_stand is None and cafe.preisniveau is None

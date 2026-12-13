@@ -119,6 +119,8 @@ class Command(BaseCommand):
         restaurant_ids = list(Inhaberschaft.objects.filter(betreiber__user__in=sim_user)
                               .values_list("restaurant_id", flat=True))
         with transaction.atomic():
+            # diese Restaurants hatten vorher keinen Betreiber: alle Gerichte stammen aus der Simulation
+            Gericht.objects.filter(speisekarte__restaurant_id__in=restaurant_ids).delete()
             Speisekarte.objects.filter(restaurant_id__in=restaurant_ids, bezeichnung=KARTE_BEZEICHNUNG).delete()
             # Öffnungszeiten stammen bei diesen Restaurants nur aus der Simulation (OSM liefert keine)
             Oeffnungszeit.objects.filter(restaurant_id__in=restaurant_ids).delete()
@@ -174,9 +176,14 @@ class Command(BaseCommand):
                 restaurant.kuechen = [katalog.KUECHE_JE_ART[art]]
             restaurant.preisniveau = niveau
 
-            karte = Speisekarte.objects.create(
-                restaurant=restaurant, bezeichnung=KARTE_BEZEICHNUNG,
-                stand=beantragt + timedelta(days=zufall.randint(1, 10)))
+            # wie im Portal: vorhandene Speisekarte (z. B. aus OSM mit Verweis) weiterverwenden
+            stand = beantragt + timedelta(days=zufall.randint(1, 10))
+            karte = restaurant.speisekarten.order_by("pk").first()
+            if karte is None:
+                karte = Speisekarte.objects.create(restaurant=restaurant, bezeichnung=KARTE_BEZEICHNUNG, stand=stand)
+            else:
+                karte.stand = stand
+                karte.save(update_fields=["stand"])
             neue_gerichte = _gerichte(karte, art, niveau, zufall)
             gerichte += neue_gerichte
             gerichte_gesamt += len(neue_gerichte)
