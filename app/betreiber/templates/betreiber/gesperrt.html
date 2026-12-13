@@ -1,0 +1,9 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Anmeldung gesperrt{% endblock %}
+{% block inhalt %}
+<h1>Anmeldung vorübergehend gesperrt</h1>
+<p>Für dieses Konto gab es zu viele fehlgeschlagene Anmeldeversuche ({{ failure_limit }}).
+Aus Sicherheitsgründen ist die Anmeldung {% if cooloff_timedelta %}für {{ cooloff_timedelta }} (Stunden:Minuten:Sekunden){% else %}vorübergehend{% endif %} gesperrt –
+auch mit dem richtigen Passwort.</p>
+<p>Bitte versuchen Sie es später erneut. Wenn Sie Ihr Passwort vergessen haben, wenden Sie sich an die Verwaltung.</p>
+{% endblock %}

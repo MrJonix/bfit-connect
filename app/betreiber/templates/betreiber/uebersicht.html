@@ -1,0 +1,26 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Meine Restaurants{% endblock %}
+{% block inhalt %}
+<h1>Meine Restaurants</h1>
+{% if not betreiber %}
+  <p>Dieses Konto ist kein Betreiberkonto.</p>
+{% elif not inhaberschaften %}
+  <p>Sie haben noch kein Restaurant beansprucht.</p>
+{% else %}
+<table>
+  <tr><th>Restaurant</th><th>Status</th><th>beantragt am</th><th></th></tr>
+  {% for i in inhaberschaften %}
+  <tr>
+    <td>{{ i.restaurant.name }}<br><span class="hinweis">{{ i.restaurant.strasse }} {{ i.restaurant.hausnummer }} {{ i.restaurant.ort }}</span></td>
+    <td class="status-{{ i.status }}">{{ i.get_status_display }}</td>
+    <td>{{ i.beantragt_am|date:"d.m.Y" }}</td>
+    <td>{% if i.status == BESTAETIGT %}
+          <a href="{% url 'betreiber:restaurant' i.restaurant.pk %}">Angaben</a> ·
+          <a href="{% url 'betreiber:speisekarte' i.restaurant.pk %}">Speisekarte</a>
+        {% elif i.status == "beantragt" %}<span class="hinweis">Wir rufen Ihr Restaurant zur Prüfung an.</span>
+        {% else %}<span class="hinweis">nicht bearbeitbar</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

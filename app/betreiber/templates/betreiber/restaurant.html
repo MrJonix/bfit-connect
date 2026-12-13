@@ -1,0 +1,31 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}{{ restaurant.name }}{% endblock %}
+{% block inhalt %}
+<h1>{{ restaurant.name }}</h1>
+<p><a href="{% url 'betreiber:speisekarte' restaurant.pk %}">Zur Speisekarte</a>
+  {% if restaurant.betreiberangaben_stand %}<span class="hinweis"> · Betreiberangaben vom {{ restaurant.betreiberangaben_stand|date:"d.m.Y" }}</span>{% endif %}</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for feld in form %}
+  <div class="feld">{{ feld.label_tag }}<br>{% if feld.name == "kuechen" or feld.name == "angebot" %}<ul class="auswahl">{% for o in feld %}<li>{{ o.tag }} <label for="{{ o.id_for_label }}">{{ o.choice_label }}</label></li>{% endfor %}</ul>{% else %}{{ feld }}{% endif %} {{ feld.errors }}</div>
+  {% endfor %}
+
+  <h2>Öffnungszeiten</h2>
+  <p class="hinweis">Eine Zeile je Zeitraum, z. B. Montag 11:30–14:00 und Montag 17:30–22:00. Liegt „bis“ vor „von“,
+    endet die Öffnungszeit am Folgetag (z. B. 18:00–02:00). Für weitere Zeilen erst speichern.</p>
+  {{ zeiten.management_form }}
+  {{ zeiten.non_form_errors }}
+  <table>
+    <tr><th>Tag</th><th>von</th><th>bis</th><th>löschen</th></tr>
+    {% for z in zeiten %}
+    <tr>
+      <td>{{ z.id }}{{ z.tag }}</td><td>{{ z.von }}</td><td>{{ z.bis }}</td>
+      <td>{% if z.instance.pk %}{{ z.DELETE }}{% endif %}</td>
+    </tr>
+    {% if z.errors %}<tr><td colspan="4">{{ z.non_field_errors }}{{ z.tag.errors }}{{ z.von.errors }}{{ z.bis.errors }}</td></tr>{% endif %}
+    {% endfor %}
+  </table>
+  <p><button type="submit" class="haupt">Speichern</button></p>
+</form>
+{% endblock %}

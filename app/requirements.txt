@@ -10,3 +10,4 @@ urllib3==2.8.0
 idna==3.22
 certifi==2026.11.20
 charset-normalizer==3.5.3
+django-axes==9.1.0

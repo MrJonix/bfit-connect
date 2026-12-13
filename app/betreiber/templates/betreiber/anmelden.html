@@ -1,0 +1,14 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Anmeldung{% endblock %}
+{% block inhalt %}
+<h1>Anmelden</h1>
+<form method="post">
+  {% csrf_token %}
+  {% if form.errors %}<p class="fehler">E-Mail oder Passwort ist falsch. Nach 6 Fehlversuchen wird das Konto vorübergehend gesperrt.</p>{% endif %}
+  <div class="feld"><label for="id_username">E-Mail</label><br>{{ form.username }}</div>
+  <div class="feld"><label for="id_password">Passwort</label><br>{{ form.password }}</div>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">Anmelden</button>
+</form>
+<p class="hinweis">Noch kein Konto? <a href="{% url 'betreiber:registrieren' %}">Registrieren</a></p>
+{% endblock %}

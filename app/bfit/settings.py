@@ -1,5 +1,6 @@
 """Einstellungen für BFIT-Connect (Prototyp, nicht für den Produktivbetrieb)."""
 import os
+from datetime import timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,6 +23,7 @@ INSTALLED_APPS = [
     "weg",
     "uebernahme",
     "betreiber",
+    "axes",  # Sperre nach Fehlversuchen (P4); als letzte App laut axes-Doku
 ]
 
 MIDDLEWARE = [
@@ -32,6 +34,14 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # muss als letzte Middleware stehen (axes-Doku)
+    "axes.middleware.AxesMiddleware",
+]
+
+# axes zuerst: blockiert gesperrte Anmeldungen, bevor das Passwort geprüft wird
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]
 
 ROOT_URLCONF = "bfit.urls"
@@ -78,6 +88,25 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Anmeldung (P4)
+LOGIN_URL = "/betreiber/anmelden/"
+LOGIN_REDIRECT_URL = "/betreiber/"
+LOGOUT_REDIRECT_URL = "/betreiber/anmelden/"
+
+# Sperre nach Fehlversuchen (django-axes, P4)
+AXES_FAILURE_LIMIT = 6                      # ab dem 6. Fehlversuch gesperrt
+AXES_LOCKOUT_PARAMETERS = ["username"]      # Sperre je Benutzername (unabhängig von der IP)
+AXES_COOLOFF_TIME = timedelta(minutes=int(os.environ.get("AXES_SPERRE_MINUTEN", "30")))
+AXES_RESET_ON_SUCCESS = True                # erfolgreiche Anmeldung setzt den Zähler zurück
+AXES_LOCKOUT_TEMPLATE = "betreiber/gesperrt.html"
+# W006 warnt, dass ohne IP ein Angreifer viele Benutzernamen durchprobieren kann; die Vorgabe (P4) ist
+# ausdrücklich die Sperre je Benutzername, damit ein Konto auch bei wechselnder IP geschützt ist.
+SILENCED_SYSTEM_CHECKS = ["axes.W006"]
+
+# Benachrichtigungen (P4): im Prototyp nur auf der Konsole (docker compose logs app)
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "BFIT-Connect <noreply@bfit-connect.example>"
 
 # Externer Routing-Dienst (P2, Health-Endpunkt)
 GRAPHHOPPER_URL = os.environ.get("GRAPHHOPPER_URL", "http://graphhopper:8989").rstrip("/")

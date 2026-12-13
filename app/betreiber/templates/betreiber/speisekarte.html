@@ -1,0 +1,41 @@
+{% extends "betreiber/basis.html" %}
+{% block titel %}Speisekarte – {{ restaurant.name }}{% endblock %}
+{% block inhalt %}
+<h1>Speisekarte – {{ restaurant.name }}</h1>
+<p><a href="{% url 'betreiber:restaurant' restaurant.pk %}">Restaurantangaben</a></p>
+
+<details class="kasten"{% if karten_form.errors %} open{% endif %}>
+  <summary>Bezeichnung und Verweis der Speisekarte{% if karte.verweis %}: {{ karte.verweis }}{% endif %}</summary>
+  <form method="post">
+    {% csrf_token %}
+    {{ karten_form.as_p }}
+    <button type="submit" name="speisekarte_speichern">Bezeichnung/Verweis speichern</button>
+  </form>
+  <p class="hinweis">Gerichte legen Sie weiter unten unter „Neues Gericht“ an.</p>
+</details>
+
+<h2>Gerichte</h2>
+{% if gerichte %}
+<table>
+  <tr><th>Gericht</th><th>Preis</th><th>Ernährung</th><th>Allergene</th><th></th></tr>
+  {% for g in gerichte %}
+  <tr>
+    <td>{{ g.name }}</td><td>{{ g.preis }} €</td><td>{{ g.get_ernaehrungsform_display }}</td>
+    <td>{% if not g.allergene_angegeben %}<span class="veraltet">keine Angabe</span>{% elif g.allergene %}{{ g.allergene_text }}{% else %}keine{% endif %}</td>
+    <td>
+      <a href="{% url 'betreiber:gericht' restaurant.pk g.pk %}">Bearbeiten</a>
+      <form class="inline" method="post" action="{% url 'betreiber:gericht_loeschen' restaurant.pk g.pk %}">{% csrf_token %}<button type="submit">Löschen</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>Noch keine Gerichte.</p>{% endif %}
+
+<h2>Neues Gericht</h2>
+<form method="post" class="kasten">
+  {% csrf_token %}
+  {% include "betreiber/_gericht_felder.html" %}
+  <button type="submit" name="gericht_anlegen" class="haupt">Gericht anlegen</button>
+</form>
+
+{% endblock %}
